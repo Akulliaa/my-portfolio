@@ -1,54 +1,73 @@
 import { useTranslation } from 'react-i18next'
-import TagList from './TagList'
+import Icon from './Icon'
+import { useReveal } from '../hooks/useReveal'
+import { formatPeriod } from '../lib/dates'
 
-/** One project: image, optional award, description, stack and outbound link. */
-const ProjectCard = ({ project }) => {
-  const { t } = useTranslation()
-  const base = `projects.${project.id}`
-  const title = t(`${base}.title`)
-  const cta = project.linkType === 'code' ? t('projects.viewCode') : t('projects.viewSite')
+/**
+ * The earlier projects, at card size.
+ *
+ * They keep the same grammar as the case studies — index, title, kicker,
+ * summary, stack, link — so the page reads as one list at two scales rather
+ * than as two different sections.
+ */
+const ProjectCard = ({ project, index }) => {
+  const { t, i18n } = useTranslation()
+  const ref = useReveal()
+
+  const id = project.id
+  const link = project.links[0]
+  const period = formatPeriod(
+    project.period.start,
+    project.period.end,
+    i18n.language,
+    t('work.ongoing')
+  )
 
   return (
-    <article className="project-card">
-      <img
-        src={project.image}
-        alt={t(`${base}.title`)}
-        className="project-card__image"
-        loading="lazy"
-        decoding="async"
-      />
-
-      <div className="project-card__content">
-        <h3 className="project-card__title">{title}</h3>
-
+    <article className="card reveal" data-tone={project.tone} ref={ref} style={{ '--i': index }}>
+      <div className="card__media">
+        <img
+          src={project.image}
+          alt=""
+          width={project.imageSize.w}
+          height={project.imageSize.h}
+          loading="lazy"
+          decoding="async"
+        />
         {project.award && (
-          <p className="project-card__award">
-            <span className="visually-hidden">{t('projects.awardLabel')}: </span>
-            {t(`${base}.award`)}
+          <p className="card__award">
+            <Icon name="award" size={14} />
+            {t('work.awardLabel')}
           </p>
         )}
+      </div>
 
-        {project.context && (
-          <p className="project-card__context">
-            <span className="visually-hidden">{t('projects.contextLabel')}: </span>
-            {t(`projects.context.${project.context}`)}
-          </p>
+      <div className="card__body">
+        <p className="card__meta">
+          <span className="card__index" aria-hidden="true">
+            {String(index).padStart(2, '0')}
+          </span>
+          <span>{period}</span>
+        </p>
+
+        <h3 className="card__title">{t(`work.${id}.title`)}</h3>
+        <p className="card__kicker">{t(`work.${id}.kicker`)}</p>
+        <p className="card__summary">{t(`work.${id}.summary`)}</p>
+
+        {project.context && <p className="card__context">{t(`work.context.${project.context}`)}</p>}
+
+        <ul className="chips chips--tech">
+          {project.tech.map((tech) => (
+            <li key={tech}>{tech}</li>
+          ))}
+        </ul>
+
+        {link && (
+          <a className="card__link" href={link.href} target="_blank" rel="noreferrer noopener">
+            {t(`work.links.${link.id}`)}
+            <Icon name="arrow" size={15} />
+          </a>
         )}
-
-        <p className="project-card__description">{t(`${base}.description`)}</p>
-
-        <TagList items={project.tech} label={title} />
-
-        <a
-          href={project.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="project-card__cta"
-        >
-          {cta}
-          <span className="visually-hidden"> — {title}</span>
-          <span aria-hidden="true"> ↗</span>
-        </a>
       </div>
     </article>
   )

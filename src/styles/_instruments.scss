@@ -1,0 +1,149 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// ---------------------------------------------------------------------------
+// Chapter 05 — the stack, filtered by the project it came from.
+// ---------------------------------------------------------------------------
+
+.inst__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: var(--block-gap);
+}
+
+.filter {
+  padding: 0.42rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  @include label(0.62rem);
+  letter-spacing: 0.1em;
+  transition:
+    color var(--dur-fast) $ease,
+    border-color var(--dur-fast) $ease,
+    background-color var(--dur-fast) $ease;
+
+  &:hover {
+    color: var(--text-strong);
+    border-color: var(--line-strong);
+  }
+
+  &.is-on {
+    color: var(--on-accent);
+    background: var(--accent, var(--gold));
+    border-color: var(--accent, var(--gold));
+  }
+}
+
+.inst__groups {
+  display: grid;
+  gap: 2.4rem 3rem;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: $bp-xl) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.inst__group {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+}
+
+.inst__groupName {
+  @include label(0.62rem);
+  color: var(--accent, var(--gold));
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.inst__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.inst__item {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--bg-raised);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text);
+  transition:
+    opacity var(--dur) $ease,
+    color var(--dur) $ease,
+    border-color var(--dur) $ease,
+    filter var(--dur) $ease;
+
+  &.is-dim {
+    opacity: 0.22;
+    filter: grayscale(1);
+  }
+
+  &:not(.is-dim):hover {
+    border-color: var(--accent, var(--gold));
+    color: var(--text-strong);
+  }
+}
+
+.inst__items--quiet .inst__item {
+  background: transparent;
+  color: var(--text-muted);
+  border-style: dashed;
+}
+
+.inst__flag {
+  margin-left: 0.2em;
+  color: var(--accent, var(--gold));
+  font-size: 0.9em;
+}
+
+.inst__footnote {
+  margin-top: 1.6rem;
+  max-width: 62ch;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.inst__tail {
+  display: grid;
+  gap: 2.4rem 3rem;
+  margin-top: var(--block-gap);
+  padding-top: var(--block-gap);
+  border-top: 1px solid var(--line);
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+}
+
+.inst__also,
+.inst__langs {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+}
+
+.inst__langs {
+  dl {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  dt {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--text-strong);
+  }
+
+  dd {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+}

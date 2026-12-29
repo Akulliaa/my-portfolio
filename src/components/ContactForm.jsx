@@ -81,7 +81,7 @@ const ContactForm = () => {
         required
       />
 
-      <button type="submit" className="button button--primary" disabled={sending}>
+      <button type="submit" className="btn btn--primary" disabled={sending}>
         {sending ? t('contactForm.sending') : t('contactForm.send')}
       </button>
 

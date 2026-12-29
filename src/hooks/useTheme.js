@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
 
-const STORAGE_KEY = 'portfolio-theme'
+// Not `portfolio-theme`: that key was written on every visit, chosen or not,
+// and would keep returning visitors on whatever their OS said back then.
+const STORAGE_KEY = 'portfolio-theme-choice'
 
-/** Stored choice first, then the OS preference, defaulting to the dark theme. */
+/** The visitor's own choice if they made one, otherwise dark. */
 const detectTheme = () => {
   try {
     const stored = localStorage.getItem(STORAGE_KEY)
@@ -11,30 +13,32 @@ const detectTheme = () => {
     // localStorage can be unavailable (private mode, blocked cookies).
   }
 
-  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+  return 'dark'
 }
 
-/** Dark/light theme state, applied to <body> and persisted between visits. */
+/** Dark/light theme state, applied to <body>; only a choice is persisted. */
 export const useTheme = () => {
-  const [theme, setTheme] = useState(detectTheme)
-  const darkMode = theme === 'dark'
+  const [theme, setThemeState] = useState(detectTheme)
 
   useEffect(() => {
     document.body.classList.remove('dark', 'light')
     document.body.classList.add(theme)
     document.documentElement.style.colorScheme = theme
+  }, [theme])
 
+  const setTheme = useCallback((next) => {
+    setThemeState(next)
     try {
-      localStorage.setItem(STORAGE_KEY, theme)
+      localStorage.setItem(STORAGE_KEY, next)
     } catch {
       // Persisting the preference is best-effort only.
     }
-  }, [theme])
+  }, [])
 
   const toggleTheme = useCallback(
-    () => setTheme((current) => (current === 'dark' ? 'light' : 'dark')),
-    []
+    () => setTheme(theme === 'dark' ? 'light' : 'dark'),
+    [setTheme, theme]
   )
 
-  return { theme, darkMode, toggleTheme }
+  return { theme, toggleTheme, setTheme }
 }

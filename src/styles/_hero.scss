@@ -1,87 +1,248 @@
-@use 'variables' as v;
-@use 'mixins' as m;
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// ---------------------------------------------------------------------------
+// Chapter 01 — the roll, and the name over it.
+// ---------------------------------------------------------------------------
 
 .hero {
+  position: relative;
+  min-height: 100svh;
   display: flex;
-  align-items: center;
-  min-height: calc(100vh - #{v.$nav-height});
-  padding: 4rem 0;
-  scroll-margin-top: var(--nav-height);
+  align-items: flex-end;
+  padding: clamp(5rem, 9vh, 7rem) 0 clamp(2.5rem, 7vh, 5rem);
+  overflow: hidden;
+  isolation: isolate;
+}
 
-  &__inner {
-    @include m.container;
-    animation: hero-in 0.9s ease both;
-  }
+.roll {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
 
-  &__status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin: 0 0 1.5rem;
-    padding: 0.35rem 0.85rem;
-    font-size: 0.82rem;
-    letter-spacing: 0.02em;
-    // Sits on the backdrop, so it keeps the neon tone over a dark chip.
-    color: var(--accent);
-    background: rgba(0, 0, 0, 0.45);
-    border: 1px solid var(--accent);
-    border-radius: 999px;
-  }
+.roll__canvas {
+  width: 100%;
+  height: 100%;
+}
 
-  &__status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: var(--glow-accent);
-  }
+// A gradient that keeps the roll visible on the right, where there is no
+// text, and quiet on the left, where there is. It must never take the pointer:
+// the notes underneath are the one thing in the hero you can play with.
+.hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      96deg,
+      var(--bg) 0%,
+      color-mix(in srgb, var(--bg) 96%, transparent) 22%,
+      color-mix(in srgb, var(--bg) 55%, transparent) 36%,
+      transparent 48%
+    ),
+    linear-gradient(to top, var(--bg) 1%, transparent 26%);
+}
 
-  &__title {
-    font-size: clamp(2.4rem, 1.6rem + 4vw, 4.2rem);
-    color: var(--accent);
-    text-shadow: var(--glow-accent);
-    letter-spacing: 0.02em;
-  }
+.hero__content {
+  position: relative;
+  width: var(--shell);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  // Each line is only as wide as its own text. Stretched to the column, their
+  // empty right-hand halves would cover the canvas and eat the pointer.
+  justify-items: start;
+  gap: 1.2rem;
+  max-width: 100%;
 
-  &__role {
-    margin: 0.5rem 0 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.05rem, 0.85rem + 1.2vw, 1.6rem);
-    color: var(--accent-2);
-    text-shadow: var(--glow-accent-2);
-  }
+  // The grid itself spans the column and would intercept every pointer event
+  // aimed at the notes behind it. Its children take the events instead, and
+  // they are only as wide as their own text — so selection and links still
+  // work, and the empty right-hand side belongs to the canvas.
+  pointer-events: none;
 
-  &__intro {
-    max-width: 58ch;
-    margin: 1.5rem 0 0;
-    font-size: 1.05rem;
-    color: var(--text);
-  }
-
-  &__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 2.25rem;
-  }
-
-  @include m.below(v.$bp-sm) {
-    min-height: auto;
-    padding: 3rem 0 2.5rem;
-
-    &__actions .button {
-      flex: 1 1 100%;
-    }
+  > * {
+    pointer-events: auto;
   }
 }
 
-@keyframes hero-in {
+.hero__eyebrow {
+  @include label(0.7rem);
+  color: var(--gold);
+  animation: riseIn 0.9s $ease-out 1.1s both;
+}
+
+.hero__name {
+  display: grid;
+  margin: 0;
+  font-size: clamp(3.4rem, 17vw, 12.5rem);
+  font-weight: 400;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  color: var(--text-strong);
+
+  // Hard against the optical left edge: the first letter's side bearing is
+  // pulled back so the stem lines up with the rules beneath it.
+  margin-left: -0.055em;
+
+  // A 0.82 line-height packs the two words tightly, which means the descender
+  // of "Fugier" hangs well below the element. The next line has to clear it.
+  margin-bottom: 0.18em;
+}
+
+.hero__word {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero__letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.3em);
+  filter: blur(10px);
+  animation: focusIn 0.85s $ease-out both;
+  animation-delay: calc(360ms + var(--i) * 55ms);
+}
+
+.hero__thesis {
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.4vw, 1.9rem);
+  font-style: italic;
+  line-height: 1.25;
+  color: var(--accent, var(--gold));
+  animation: riseIn 0.9s $ease-out 1.25s both;
+}
+
+.hero__intro {
+  max-width: 46ch;
+  color: var(--text-muted);
+  animation: riseIn 0.9s $ease-out 1.4s both;
+}
+
+.hero__status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  @include label(0.66rem);
+  color: var(--text);
+  animation: riseIn 0.9s $ease-out 1.55s both;
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.6rem;
+  animation: riseIn 0.9s $ease-out 1.7s both;
+}
+
+.hero__scroll {
+  position: absolute;
+  // Flush with the right edge of the content column, which is already clear
+  // of the chapter rail.
+  right: calc((100% - var(--shell)) / 2);
+  bottom: clamp(3rem, 8vh, 6rem);
+  display: none;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.4rem 0.6rem;
+  background: color-mix(in srgb, var(--bg) 62%, transparent);
+  backdrop-filter: blur(10px);
+  @include label(0.6rem);
+  animation: riseIn 0.9s $ease-out 2s both;
+
+  @media (min-width: $bp-md) {
+    display: flex;
+  }
+
+  &:hover {
+    color: var(--gold);
+  }
+}
+
+.hero__scrollLine {
+  display: block;
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(to bottom, var(--line-strong), transparent);
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: 14px;
+    background: var(--gold);
+    animation: drop 2.4s $ease infinite;
+  }
+}
+
+// On a narrow screen there is no empty half to put the keyboard in, so the
+// roll takes a band across the top and the type sits under it. Running notes
+// behind a paragraph is atmosphere on a desktop and an obstacle on a phone.
+@media (max-width: $bp-md) {
+  .hero {
+    // One number drives the band: the canvas height, the scrim that closes it
+    // off, and the space the type starts below.
+    --stage-band: clamp(230px, 34svh, 340px);
+    padding-top: 0;
+  }
+
+  .roll {
+    inset: 0 0 auto 0;
+    height: var(--stage-band);
+  }
+
+  .hero__content {
+    padding-top: var(--stage-band);
+  }
+}
+
+@keyframes riseIn {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes drop {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  35%,
+  65% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(330%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__letter,
+  .hero__eyebrow,
+  .hero__thesis,
+  .hero__intro,
+  .hero__status,
+  .hero__cta,
+  .hero__scroll {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .hero__scrollLine::after {
+    animation: none;
   }
 }

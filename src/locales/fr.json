@@ -1,122 +1,291 @@
 {
   "meta": {
-    "title": "Lou Fugier | Développeur logiciel",
-    "description": "Portfolio de Lou Fugier, développeur logiciel orienté backend et full-stack : Python, JavaScript/TypeScript, APIs, cloud, Docker et intelligence artificielle."
+    "title": "Lou Fugier, Ingénieur logiciel, backend & full-stack",
+    "description": "Lou Fugier, ingénieur logiciel junior. Backend et full-stack : Python, TypeScript, API, Postgres, Docker. Mod multijoueur pour un jeu Unity sans code source, application web temps réel sur offre gratuite."
   },
   "nav": {
-    "about": "À propos",
-    "experience": "Expériences",
-    "projects": "Projets",
-    "skills": "Compétences",
-    "education": "Formation",
-    "contact": "Contact",
+    "primary": "Navigation principale",
+    "skipToContent": "Aller au contenu",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
-    "switchToFrench": "Passer en français",
-    "switchToEnglish": "Passer en anglais",
     "toTop": "Retour en haut",
-    "toDark": "Passer en mode sombre",
-    "toLight": "Passer en mode clair",
-    "primary": "Navigation principale",
-    "skipToContent": "Aller au contenu"
-  },
-  "hero": {
-    "role": "Développeur logiciel | Backend & Full-Stack",
-    "intro": "Développement backend et full-stack, APIs REST, infrastructure cloud et IA appliquée. Ingénieur diplômé de l’ESIGELEC, spécialisé en cybersécurité et réseaux.",
-    "status": "Ouvert à un poste en CDI ou V.I.E.",
-    "ctaProjects": "Voir mes travaux",
-    "ctaContact": "Me contacter"
-  },
-  "about": {
-    "title": "À propos",
-    "p1": "Développeur logiciel et ingénieur diplômé de l’ESIGELEC, spécialisé en cybersécurité et réseaux, orienté développement backend et full-stack.",
-    "p2": "Mon expérience couvre les applications web et les APIs REST, l’intégration de modèles de langage via API, ainsi que l’infrastructure cloud avec AWS, Docker et Linux. J’ai récemment passé quatre mois à Taipei à étendre une plateforme d’IA open source : travailler dans une base de code existante et volumineuse, décider quoi modifier, et justifier ces choix.",
-    "p3": "J’apprécie les problèmes techniques qui demandent de bien comprendre le code des autres avant d’écrire le sien."
-  },
-  "experience": {
-    "title": "Expériences",
-    "reekon": {
-      "role": "Développeur logiciel R&D — IA / Open WebUI",
-      "company": "Reekon Security",
-      "location": "Taipei, Taïwan",
-      "period": "Septembre 2025 – Décembre 2025",
-      "type": "Stage ingénieur · Équipe R&D",
-      "summary": "Adaptation et extension d’une plateforme d’assistants IA basée sur Open WebUI, au sein d’une base de code open source volumineuse et fréquemment mise à jour.",
-      "bullets": [
-        "Extension du backend Python : nouvelles tables en base de données, associations explicites entre assistants et modèles, persistance des configurations d’interface, aboutissant à une véritable architecture multi-assistants.",
-        "Développement de fonctions « pipe » reliant la plateforme à des modèles de langage internes et externes via API, avec streaming des réponses et limitation de l’affichage pour préserver la fluidité de l’interface.",
-        "Mise en place d’un système de prompts dynamique : les prompts système et les comportements s’adaptent à l’assistant et au modèle sélectionnés.",
-        "Développement d’interfaces Svelte avec génération dynamique de formulaires à partir de définitions JSON/YAML, masquant les structures techniques aux utilisateurs non techniques.",
-        "Sécurisation de l’infrastructure AWS (EC2, VPC, Security Groups) derrière un VPN Headscale auto-hébergé, après comparaison de WireGuard, Tailscale et Headscale, et optimisation des ressources cloud."
-      ]
-    },
-    "atim": {
-      "role": "Développeur R&D",
-      "company": "ATIM",
-      "location": "France",
-      "period": "Juin 2023 – Septembre 2023",
-      "type": "Stage R&D",
-      "summary": "Développement d’un outil d’estimation de l’autonomie des capteurs IoT à partir de leur configuration, publié ensuite sous forme de page produit publique.",
-      "bullets": [
-        "Implémentation du modèle de consommation énergétique : nombre de mesures, historisation, fréquence d’envoi, consommation en émission, réception et veille, seuils, température et capacité des batteries.",
-        "Modélisation des gammes de capteurs supportées (MR4, THx, THAQ, TMxP, TCR, LVL, PTMxP) et calcul de la taille et du nombre de trames, automatisant des calculs auparavant réalisés sous Excel.",
-        "Évolution de la première version web vers une API Node.js, puis développement d’un client lourd C++/Qt communiquant avec celle-ci.",
-        "Résolution des problèmes de CORS, de compatibilité Linux et de chemins de fichiers introduits par la séparation client/API."
-      ]
+    "switchToFrench": "Lire en français",
+    "switchToEnglish": "Read in English",
+    "toDark": "Passer en mode nuit",
+    "toLight": "Passer en mode papier",
+    "audioOn": "Activer le son",
+    "audioOff": "Couper le son",
+    "chapters": {
+      "hero": "Ouverture",
+      "thesis": "Démarche",
+      "work": "Projets",
+      "trace": "Parcours",
+      "instruments": "Outils",
+      "signal": "Contact"
     }
   },
-  "projects": {
-    "title": "Projets",
-    "viewCode": "Voir le code",
-    "viewSite": "Voir le projet",
+  "overture": {
+    "label": "Accordage",
+    "skip": "Passer"
+  },
+  "hero": {
+    "eyebrow": "Ingénieur logiciel · backend & full-stack",
+    "thesis": "Je reverse des systèmes fermés pour comprendre comment ils marchent.",
+    "intro": "Un jeu compilé sans code source, un protocole que personne n'a documenté, un alphabet inventé pour qu'on ne le lise pas. C'est le genre de problème sur lequel je passe mes soirées : il faut comprendre ce que fait vraiment le truc avant de pouvoir y toucher.",
+    "status": "Ouvert au CDI, au V.I.E. et au freelance",
+    "ctaWork": "Voir les projets",
+    "ctaContact": "Me contacter",
+    "scroll": "Défiler",
+    "stageAlt": {
+      "score": "Un piano roll animé : les notes arrivent par la droite et allument un clavier en le frappant.",
+      "travel": "Un paysage pâle d'eau, de dunes et de montagnes sous un quadrillage et des cadres en fil de fer. Chacun des dix arrêts a son objet : un piano et ses notes qui tombent, deux îles flottantes reliées par un fil d'or, une fiole de potion, un casque, un avion en papier. La caméra vole de l'un à l'autre."
+    }
+  },
+  "thesis": {
+    "label": "Démarche",
+    "title": "Opaque → Lisible",
+    "lead": "Tous les projets qui m'intéressent commencent pareil : quelque chose refuse de s'expliquer.",
+    "body": "Alors je lis. Des fonctions décompilées, des lignes de log, ce qui est réellement devant moi. Rien ne compte tant qu'une preuve ne le confirme pas : ni un nom de méthode, ni une hypothèse qui sonne juste. Ce qui en sort à la fin, c'est quelque chose dont on peut se servir, une carte, un index, une partition. Je fais une version de ça depuis le piano roll tout en bas de cette page.",
+    "decoderHint": "Passez le curseur sur la ligne",
+    "decoded": "Cette ligne était illisible il y a une seconde.",
+    "evidence": {
+      "binary": {
+        "title": "Un jeu sans code source",
+        "body": "Tale of Immortal est livré en code natif compilé. J'ai sorti environ 150 000 fonctions décompilées de Ghidra et construit un index de symboles à la main, avec une règle : je n'ai pas le droit de deviner ce que fait une méthode à partir de son nom, seulement à partir de la décompilation ou des logs. Quand une preuve tuait une hypothèse, je la notais comme morte pour ne pas y revenir.",
+        "opaque": "sub_18004B2C0",
+        "legible": "BattleManager.StartBattle"
+      },
+      "alphabet": {
+        "title": "Un alphabet fait pour cacher",
+        "body": "Noita est un petit jeu qui cache beaucoup de choses, et il écrit son lore dans un alphabet qu'il n'explique jamais. Noita Kirja garde une seule pierre de Rosette partagée pour que le groupe le décode ensemble, et tout ce qui spoilerait le jeu reste encodé jusqu'à ce que quelqu'un le trouve vraiment en jeu.",
+        "opaque": "▚◣▞ ◢▟◤",
+        "legible": "la longue traîne"
+      },
+      "audio": {
+        "title": "Du son qu'on peut regarder",
+        "body": "Un outil Python qui transforme une interprétation MIDI en piano roll animé, synchronisé image par image avec le son. C'est la plus vieille chose ici, et la raison pour laquelle toute cette page est construite autour d'un piano roll.",
+        "opaque": "forme d'onde",
+        "legible": "une partition"
+      }
+    }
+  },
+  "work": {
+    "label": "Projets",
+    "title": "Projets choisis",
+    "lead": "Deux projets récents en détail, puis les précédents.",
+    "theHardPart": "Le point difficile",
+    "disclosureLabel": "Comment ça a été construit",
+    "roleLabel": "Mon rôle",
+    "specsLabel": "En bref",
     "awardLabel": "Prix",
-    "contextLabel": "Contexte",
+    "ongoing": "En cours",
+    "links": {
+      "nexus": "Nexus Mods",
+      "live": "Site en ligne",
+      "code": "Code source"
+    },
+    "roles": {
+      "solo": "Seul",
+      "team": "Projet d'équipe",
+      "intern": "Stage"
+    },
     "context": {
-      "atim": "Développé durant mon stage chez ATIM"
+      "atim": "Réalisé pendant mon stage chez ATIM"
+    },
+    "toi": {
+      "title": "Tale of Immortal, Multijoueur",
+      "kicker": "Coop et PvP pour un jeu solo qui n'avait aucun réseau",
+      "summary": "Tale of Immortal est un RPG de cultivation sous Unity : un seul joueur, un seul combat à la fois, compilé en IL2CPP natif sans source disponible. J'y ai ajouté la coopération et le PvP de 2 à N joueurs. Le mod est publié sur Nexus Mods, le Steam Workshop et la boutique de mods du jeu, et traduit en 4 langues :",
+      "hard": "Deux copies d'une simulation déterministe divergent dès que les deux joueurs bougent. J'ai d'abord essayé le lockstep jour par jour, et il cassait les calculs de fin de tour du jeu : les instances tournent donc librement à l'intérieur d'un mois de jeu, puis se rejoignent à une barrière de fin de mois, gel READY, commit sur l'hôte, résolution déterministe, finalisation. Chaque joueur possède son personnage, l'hôte possède le monde partagé. Le combat est partagé en rejouant les entrées de l'autre joueur, jamais sa cible. La machine de l'attaquant fait foi sur les dégâts, et en PvP un coup ne compte que s'il a touché sur l'écran de la victime.",
+      "disclosure": "Le C# a été écrit par un agent de code IA (Claude Code) sous ma direction. Ce qui est de moi : l'architecture, le reverse engineering, le processus de test et de publication, et le workflow qui a produit le code, cinq sous-agents spécialisés, des hooks qui bloquent toute modification d'une fonctionnalité déjà validée, et une liste tenue à jour des hypothèses que les preuves ont tuées. J'ai compilé et joué chaque version moi-même, sur deux installations du jeu.",
+      "role": "Architecture, reverse engineering, tests, publications et communauté",
+      "specs": {
+        "csharp": "lignes de C#",
+        "patches": "patchs à l'exécution",
+        "protocol": "types de messages",
+        "releases": "versions publiées",
+        "locales": "langues"
+      },
+      "diagram": {
+        "title": "Barrière de fin de mois",
+        "caption": "Chaque ligne grimpe à travers un mois de jeu : sa pente, c'est la vitesse du joueur. Le premier arrivé attend (en pointillés) que le dernier y soit, ensuite l'hôte commit, le mois se résout à l'identique sur chaque machine, et les trois repartent pour le suivant. Le lockstep jour par jour a été essayé d'abord et cassait les calculs du jeu.",
+        "lanes": {
+          "host": "Hôte",
+          "p2": "Joueur 2",
+          "p3": "Joueur 3"
+        },
+        "steps": {
+          "free": "Simulation libre",
+          "ready": "Tous prêts",
+          "commit": "Commit",
+          "settle": "Résolution",
+          "wait": "en attente"
+        }
+      }
+    },
+    "noita": {
+      "title": "Noita Kirja",
+      "kicker": "Un grimoire partagé et une carte à brouillard de guerre, pour un groupe qui joue sans spoil",
+      "summary": "Noita est un petit jeu qui cache énormément de choses : chaque matière réagit vraiment avec les autres, il y a une alchimie à comprendre, et le lore est écrit dans un alphabet que le jeu n'explique jamais. Des amis et moi y jouons sans rien chercher sur internet, donc tout ce qu'on apprend, c'est à nous de le noter. Noita Kirja, c'est là que le groupe garde tout ça, mélanges, notes, quêtes, l'alphabet, à côté d'une carte que chaque joueur dévoile automatiquement en jouant, grâce à un petit mod Lua qui envoie sa position chaque seconde. Je l'ai réécrit en deux semaines et demie à partir d'un outil de bureau que j'avais fait pour moi, pour que personne d'autre n'ait à installer quoi que ce soit.",
+      "hard": "La clé de base de données se trouve dans un front public, par conception : toutes les règles vivent donc dans Postgres, en Row Level Security et en fonctions SECURITY DEFINER, le mod s'authentifiant avec une clé par joueur dont seul le hash SHA-256 est stocké. L'exploration est stockée en bitmaps de 512 octets, et la même logique de bits est écrite deux fois, une en TypeScript, une en SQL, pour que la carte affichée et le pourcentage exploré ne puissent jamais se contredire. La couche temps réel se réabonne avec backoff et resynchronise après une mise en veille, une coupure réseau ou le throttling des onglets en arrière-plan.",
+      "role": "Design, front, base de données, mod de jeu, CI/CD",
+      "constraint": "Les contraintes que je me suis fixées : hébergement gratuit, base de données gratuite, aucune installation ni adresse e-mail pour les non-développeurs du groupe, et aucun spoil nulle part.",
+      "fogHint": "Bougez le curseur pour dissiper le brouillard",
+      "specs": {
+        "lines": "lignes de code",
+        "pages": "pages",
+        "migrations": "migrations SQL",
+        "weeks": "semaines",
+        "cost": "d'hébergement"
+      }
     },
     "holoreed": {
       "title": "Holo’Réed",
-      "award": "Prix du Meilleur Projet d’Ingénierie — ESIGELEC 2024",
-      "description": "Plateforme web destinée au suivi de patients atteints de la maladie de Parkinson, associée à une expérience en réalité mixte. J’ai développé le backend Python, son API REST et la base de données MySQL, ainsi que l’interface web de création et de gestion d’exercices personnalisés."
+      "kicker": "Prix du meilleur projet d'ingénierie, ESIGELEC 2024",
+      "summary": "Une plateforme web de suivi de patients atteints de la maladie de Parkinson, associée à une expérience en réalité mixte. J'ai fait le backend Python, son API REST et le schéma MySQL, ainsi que l'écran qui sert aux soignants à créer et ajuster les exercices de chaque patient.",
+      "specs": {
+        "award": "prix d'école"
+      }
     },
     "atim": {
-      "title": "Calculateur d’autonomie de capteurs IoT",
-      "description": "Outil web estimant la durée de vie des batteries d’un capteur IoT selon son type, sa configuration de mesure et d’émission et ses conditions d’utilisation. Publié par ATIM sous forme de page produit publique."
+      "title": "Calculateur d'autonomie de capteurs IoT",
+      "kicker": "Publié par ATIM comme page produit",
+      "summary": "Un outil qui estime la durée de vie des piles d'un capteur IoT à partir de son type, de sa configuration de mesure et d'émission et de ses conditions d'utilisation. Il a remplacé un tableur. J'ai écrit le modèle de consommation, modélisé les gammes de capteurs supportées, puis donné une API Node.js à la version web et construit un client lourd C++/Qt par-dessus.",
+      "specs": {
+        "ranges": "gammes de capteurs"
+      }
     },
     "piano": {
-      "title": "Générateur de Piano Roll",
-      "description": "Application de bureau Python qui importe des fichiers MIDI et génère des vidéos animées de type piano roll synchronisées avec le son."
+      "title": "Générateur de piano roll",
+      "kicker": "L'origine du motif de cette page",
+      "summary": "Une application Python qui importe un fichier MIDI et génère une vidéo de piano roll animée et synchronisée avec le son. Écrite parce que je voulais voir ce que je jouais."
     }
   },
-  "skills": {
-    "title": "Stack technique",
-    "intro": "Technologies utilisées dans des contextes professionnels, académiques ou personnels, regroupées selon leur place réelle dans mon travail.",
+  "trace": {
+    "label": "Parcours",
+    "title": "Trace",
+    "lead": "Sept ans sur une seule ligne, de la prépa à aujourd'hui.",
+    "note": "Diplôme d'ingénieur obtenu en mars 2026, après quatre mois à Taipei. Depuis : candidatures, une micro-entreprise immatriculée, et les deux projets ci-dessus.",
+    "lanes": {
+      "school": "Études",
+      "work": "Expérience",
+      "build": "Réalisations",
+      "life": "Autre"
+    },
+    "present": "aujourd'hui",
+    "items": {
+      "cpge": {
+        "title": "CPGE PTSI / PT",
+        "short": "CPGE",
+        "org": "Lycée Vaucanson, Grenoble",
+        "detail": "Classe préparatoire aux grandes écoles, filière physique et sciences de l'ingénieur."
+      },
+      "esigelec": {
+        "title": "Diplôme d'ingénieur en informatique",
+        "short": "ESIGELEC",
+        "org": "ESIGELEC, Rouen",
+        "detail": "Dominante C.E.R.T., cybersécurité et réseaux. Diplôme délivré en mars 2026."
+      },
+      "bde": {
+        "title": "Vice-président du bureau des élèves",
+        "short": "BDE Apollo",
+        "org": "BDE Apollo, ESIGELEC",
+        "detail": "Budget, événements et une équipe de bénévoles pendant un an."
+      },
+      "atim": {
+        "title": "Développeur R&D",
+        "short": "ATIM",
+        "org": "ATIM, capteurs IoT et solutions M2M",
+        "detail": "Développement de l'estimateur d'autonomie qu'ATIM a ensuite publié en page produit."
+      },
+      "holoreed": {
+        "title": "Holo’Réed",
+        "short": "Holo’Réed",
+        "org": "Projet d'ingénierie ESIGELEC",
+        "detail": "Plateforme de suivi de patients Parkinson. Meilleur projet d'ingénierie de l'année."
+      },
+      "reekon": {
+        "title": "Développeur logiciel R&D",
+        "short": "Reekon",
+        "org": "Reekon Security, Taipei",
+        "detail": "Quatre mois dans une grosse plateforme IA open source, en anglais, à huit mille kilomètres de chez moi."
+      },
+      "diploma": {
+        "title": "Diplôme obtenu",
+        "short": "Diplôme",
+        "org": "ESIGELEC",
+        "detail": "Soutenance en février, diplôme en mars."
+      },
+      "micro": {
+        "title": "Micro-entreprise immatriculée",
+        "short": "Micro-entreprise",
+        "org": "France",
+        "detail": "Immatriculée en avril 2026 : une mission freelance peut être facturée immédiatement."
+      },
+      "toi": {
+        "title": "Tale of Immortal, Multijoueur",
+        "short": "Tale of Immortal",
+        "org": "Publié sur Nexus Mods et le Steam Workshop",
+        "detail": "Onze versions à ce jour, et ça continue."
+      },
+      "noita": {
+        "title": "Noita Kirja",
+        "short": "Noita Kirja",
+        "org": "Application web partagée pour un groupe de joueurs",
+        "detail": "Conçu, développé et mis en ligne en deux semaines et demie."
+      }
+    },
+    "experienceTitle": "Dans le détail",
+    "experience": {
+      "reekon": {
+        "role": "Développeur logiciel R&D, plateforme IA",
+        "company": "Reekon Security",
+        "location": "Taipei, Taïwan",
+        "period": "Septembre – décembre 2025",
+        "type": "Stage ingénieur, équipe R&D",
+        "summary": "Adaptation et extension d'une plateforme d'assistants IA basée sur Open WebUI, dans une grosse base de code open source qui recevait des mises à jour amont en continu.",
+        "bullets": [
+          "J'ai étendu le backend Python : nouvelles tables, association explicite entre assistants et modèles, configuration d'interface persistée. De quoi passer d'un outil mono-assistant à une vraie architecture multi-assistants.",
+          "J'ai écrit les fonctions pipe qui relient la plateforme à des modèles de langage internes et externes, avec streaming des réponses et limitation de sortie pour garder l'interface réactive.",
+          "J'ai rendu le prompting dynamique : les prompts système et le comportement suivent l'assistant et le modèle qu'on a choisis.",
+          "J'ai construit des interfaces Svelte dont les formulaires sont générés à partir de définitions JSON/YAML, ce qui épargne les structures techniques à ceux qui n'ont pas à les lire.",
+          "J'ai comparé WireGuard, Tailscale et Headscale, puis fait passer l'infrastructure AWS (EC2, VPC, groupes de sécurité) derrière un VPN Headscale auto-hébergé, en faisant baisser le coût de fonctionnement."
+        ]
+      },
+      "atim": {
+        "role": "Développeur R&D",
+        "company": "ATIM",
+        "location": "France",
+        "period": "Juin – septembre 2023",
+        "type": "Stage R&D",
+        "summary": "Un outil estimant l'autonomie des capteurs IoT à partir de leur configuration, publié ensuite en page produit.",
+        "bullets": [
+          "J'ai implémenté le modèle de consommation : nombre de mesures, journalisation, fréquence d'émission, consommation en émission, réception et veille, seuils, température et capacité de la pile.",
+          "J'ai modélisé les gammes de capteurs supportées et calculé la taille et le nombre de trames, ce qui a automatisé des calculs faits jusque-là sous Excel.",
+          "J'ai étendu la première version web avec une API Node.js, puis écrit un client lourd C++/Qt qui dialogue avec elle.",
+          "J'ai corrigé les problèmes de CORS, de compatibilité Linux et de chemins de fichiers qu'a introduits la séparation client/API."
+        ]
+      }
+    },
+    "inspector": "Sélection"
+  },
+  "instruments": {
+    "label": "Outils",
+    "title": "Instruments",
+    "lead": "Rien n'est listé ici sans un projet derrière. Choisissez un projet et vous verrez exactement ce qu'il a utilisé.",
+    "usedOn": "Utilisé sur",
     "groups": {
-      "core": "Principal",
-      "backend": "Backend",
-      "frontend": "Frontend",
-      "databases": "Bases de données",
-      "cloud": "Cloud & DevOps",
-      "ai": "IA",
-      "other": "Également utilisé"
-    }
-  },
-  "education": {
-    "title": "Formation",
-    "esigelec": {
-      "degree": "Diplôme d’ingénieur en informatique",
-      "school": "ESIGELEC — Grande École d’Ingénieurs",
-      "location": "Rouen, France",
-      "period": "2021 – 2025",
-      "detail": "Dominante C.E.R.T. — Cybersécurité et Réseaux. Vice-président du Bureau des Élèves (BDE Apollo), 2022-2023."
+      "languages": "Langages",
+      "backend": "Backend & données",
+      "frontend": "Front",
+      "infra": "Infrastructure",
+      "reversing": "Reverse engineering",
+      "ai": "IA, en pratique"
     },
-    "cpge": {
-      "degree": "CPGE PTSI / PT",
-      "school": "Lycée Vaucanson",
-      "location": "Grenoble, France",
-      "period": "2019 – 2021",
-      "detail": "Classes préparatoires aux grandes écoles, filière Physique-Technologie."
+    "notes": {
+      "ai": "Écrit par un agent de code IA sous ma direction, voir la note sur Tale of Immortal."
     },
+    "alsoTitle": "Vus en formation, pas encore mis en production",
     "languagesTitle": "Langues",
     "languages": {
       "french": {
@@ -125,38 +294,68 @@
       },
       "english": {
         "name": "Anglais",
-        "level": "Professionnel courant"
+        "level": "B2, quatre mois de travail en anglais à Taipei"
       }
-    }
+    },
+    "allLabel": "Tout"
   },
-  "cv": {
-    "title": "CV",
-    "intro": "Un résumé d’une page de ma formation, de mes expériences et de mes compétences.",
-    "download": "Télécharger mon CV (FR)",
-    "downloadOther": "English version (PDF)"
-  },
-  "contact": {
-    "title": "Contact",
-    "intro": "Disponible pour des postes backend et full-stack. Le plus simple est de me joindre par e-mail.",
+  "signal": {
+    "label": "Contact",
+    "title": "Signal",
+    "lead": "L'e-mail est le plus rapide. Je réponds en français comme en anglais, en général le jour même.",
+    "availabilityTitle": "Disponibilité",
+    "open": {
+      "cdi": "CDI",
+      "vie": "V.I.E.",
+      "freelance": "Freelance"
+    },
+    "regions": {
+      "europe": "Europe",
+      "asia": "Asie"
+    },
+    "regionsLabel": "Mobile vers",
+    "microLabel": "Micro-entreprise immatriculée depuis avril 2026, facturation possible.",
     "email": "E-mail",
     "phone": "Téléphone",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "location": "Localisation"
+    "location": "Basé à",
+    "copy": "Copier",
+    "copied": "Copié",
+    "cvTitle": "CV",
+    "cvIntro": "Une page, dans les deux langues.",
+    "cvEn": "Resume (EN, PDF)",
+    "cvFr": "CV (FR, PDF)"
   },
   "contactForm": {
-    "legend": "Envoyez-moi un message",
+    "legend": "Ou écrivez d'ici",
     "name": "Votre nom",
     "email": "Votre e-mail",
-    "phone": "Votre numéro (facultatif)",
+    "phone": "Votre téléphone (facultatif)",
     "message": "Votre message",
     "send": "Envoyer",
     "sending": "Envoi…",
-    "success": "Message envoyé !",
-    "error": "Une erreur est survenue. Veuillez réessayer."
+    "success": "Message envoyé. Merci, je réponds vite.",
+    "error": "L'envoi a échoué. Écrivez-moi directement à fugierlou@gmail.com."
   },
   "footer": {
-    "builtWith": "Réalisé avec React, Vite et i18next. Code source sur GitHub.",
-    "rights": "Tous droits réservés."
+    "colophon": "Fait avec React, Vite et Sass. Partition dessine son piano roll, sa frise et son son à la main en Canvas 2D et Web Audio, sans bibliothèque d'animation, sans fichier audio. Voyage ajoute une scène three.js, chargée seulement dans cette version.",
+    "source": "Code source sur GitHub",
+    "rights": "Tous droits réservés.",
+    "madeIn": "Villard-de-Lans, France"
+  },
+  "variants": {
+    "label": "Architecture",
+    "score": {
+      "name": "Partition",
+      "tag": "Un document. Vertical, éditorial, encre et or, un piano roll derrière le nom."
+    },
+    "travel": {
+      "name": "Voyage",
+      "tag": "Un voyage. Dix arrêts sur une ligne dans un paysage, un par projet, on vole de l'un à l'autre, sans défilement de page."
+    }
+  },
+  "travel": {
+    "next": "Suite"
   }
 }

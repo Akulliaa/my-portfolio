@@ -1,123 +1,292 @@
 {
   "meta": {
-    "title": "Lou Fugier | Software Developer",
-    "description": "Portfolio of Lou Fugier, a backend and full-stack software developer working with Python, JavaScript/TypeScript, APIs, cloud, Docker and AI integrations."
+    "title": "Lou Fugier, Software engineer, backend & full-stack",
+    "description": "Lou Fugier, junior software engineer. Backend and full-stack: Python, TypeScript, APIs, Postgres, Docker. Multiplayer mod for a closed-source Unity game, real-time web app on a free tier."
   },
   "nav": {
-    "about": "About",
-    "experience": "Experience",
-    "projects": "Projects",
-    "skills": "Skills",
-    "education": "Education",
-    "contact": "Contact",
+    "primary": "Primary navigation",
+    "skipToContent": "Skip to content",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "switchToFrench": "Switch to French",
-    "switchToEnglish": "Switch to English",
     "toTop": "Back to top",
-    "toDark": "Switch to dark mode",
-    "toLight": "Switch to light mode",
-    "primary": "Primary navigation",
-    "skipToContent": "Skip to content"
-  },
-  "hero": {
-    "role": "Software Developer | Backend & Full-Stack",
-    "intro": "Backend and full-stack development, REST APIs, cloud infrastructure and applied AI. ESIGELEC engineering graduate, specialized in cybersecurity and networks.",
-    "status": "Open to permanent roles and V.I.E. positions",
-    "ctaProjects": "See my work",
-    "ctaContact": "Get in touch"
-  },
-  "about": {
-    "title": "About",
-    "p1": "Software developer and ESIGELEC engineering graduate, specialized in cybersecurity and networks, working mainly on backend and full-stack development.",
-    "p2": "My experience covers web applications and REST APIs, language model integration through APIs, and cloud infrastructure with AWS, Docker and Linux. Most recently I spent four months in Taipei extending an open-source AI platform: working inside a large existing codebase, deciding what to change, and justifying those choices.",
-    "p3": "I enjoy technical problems that require reading someone else's code carefully before writing my own."
-  },
-  "experience": {
-    "title": "Experience",
-    "reekon": {
-      "role": "R&D Software Developer — AI / Open WebUI",
-      "company": "Reekon Security",
-      "location": "Taipei, Taiwan",
-      "period": "September 2025 – December 2025",
-      "type": "Engineering internship · R&D team",
-      "summary": "Adaptation and extension of an AI assistant platform based on Open WebUI, inside a large open-source codebase receiving frequent upstream updates.",
-      "bullets": [
-        "Extended the Python backend: new database tables, explicit assistant–model associations and persisted UI configuration, turning the platform into a real multi-assistant architecture.",
-        "Developed pipe functions connecting the platform to internal and external language models through APIs, with response streaming and output limiting to keep the interface responsive.",
-        "Made prompting dynamic: system prompts and behaviour adapt to the selected assistant and model.",
-        "Built Svelte interfaces with forms generated from JSON/YAML definitions, hiding technical structures from non-technical users.",
-        "Secured the AWS infrastructure (EC2, VPC, Security Groups) behind a self-hosted Headscale VPN after comparing WireGuard, Tailscale and Headscale, and optimized cloud resource usage."
-      ]
-    },
-    "atim": {
-      "role": "R&D Developer",
-      "company": "ATIM",
-      "location": "France",
-      "period": "June 2023 – September 2023",
-      "type": "R&D internship",
-      "summary": "Development of a tool estimating the battery life of IoT sensors from their configuration, later released as a public product page.",
-      "bullets": [
-        "Implemented the energy consumption model: measurement count, logging, sending frequency, transmission, reception and sleep consumption, thresholds, temperature and battery capacity.",
-        "Modelled the supported sensor ranges (MR4, THx, THAQ, TMxP, TCR, LVL, PTMxP) and computed frame size and frame count, automating calculations previously done in Excel.",
-        "Extended the first web version with a Node.js API, then a C++/Qt desktop client communicating with it.",
-        "Resolved CORS, Linux compatibility and filesystem path issues introduced by the client/API split."
-      ]
+    "switchToFrench": "Lire en français",
+    "switchToEnglish": "Read in English",
+    "toDark": "Switch to night",
+    "toLight": "Switch to paper",
+    "audioOn": "Turn the sound on",
+    "audioOff": "Turn the sound off",
+    "chapters": {
+      "hero": "Overture",
+      "thesis": "Approach",
+      "work": "Work",
+      "trace": "Timeline",
+      "instruments": "Stack",
+      "signal": "Contact"
     }
   },
-  "projects": {
-    "title": "Projects",
-    "viewCode": "View code",
-    "viewSite": "View project",
+  "overture": {
+    "label": "Tuning",
+    "skip": "Skip"
+  },
+  "hero": {
+    "eyebrow": "Software engineer · backend & full-stack",
+    "thesis": "I reverse-engineer closed systems to work out how they run.",
+    "intro": "A game compiled without its source code, a protocol nobody documented, an alphabet invented so you can't read it. That's the kind of problem I spend my evenings on: you have to work out what the thing actually does before you can touch it.",
+    "status": "Open to permanent roles, V.I.E. and freelance",
+    "ctaWork": "See the work",
+    "ctaContact": "Get in touch",
+    "scroll": "Scroll",
+    "stageAlt": {
+      "score": "An animated piano roll: notes arrive from the right and light a keyboard as they strike it.",
+      "travel": "A pale landscape of water, dunes and mountains under ruled graph lines and wireframe frames. Each of ten stops has its own object, such as a piano with falling notes, two floating islands joined by a gold thread, a potion flask, a headset and a paper plane. The camera flies between them."
+    }
+  },
+  "thesis": {
+    "label": "Approach",
+    "title": "Opaque → Legible",
+    "lead": "Every project I care about starts the same way: something refuses to explain itself.",
+    "body": "So I read. Decompiled functions, log lines, whatever is actually in front of me. Nothing counts until the evidence backs it: not a method name, not a guess that sounds right. What comes out at the end is something a person can use, a map, an index, a score. I've been doing some version of this since the piano roll at the bottom of this page.",
+    "decoderHint": "Run your pointer across the line",
+    "decoded": "This line was unreadable a second ago.",
+    "evidence": {
+      "binary": {
+        "title": "A game with no source code",
+        "body": "Tale of Immortal ships as compiled native code. I pulled roughly 150,000 decompiled functions out of Ghidra and built a symbol index by hand, with one rule: I don't get to guess what a method does from its name, only from the decompile or the logs. When the evidence killed an assumption, I wrote it down as dead so I wouldn't have it again.",
+        "opaque": "sub_18004B2C0",
+        "legible": "BattleManager.StartBattle"
+      },
+      "alphabet": {
+        "title": "An alphabet built to hide things",
+        "body": "Noita is a small game with a lot buried in it, and it writes its lore in an alphabet it never explains. Noita Kirja keeps one shared Rosetta Stone so the group can work it out together, and anything that would spoil the game stays encoded until somebody actually finds it in game.",
+        "opaque": "▚◣▞ ◢▟◤",
+        "legible": "the long tail"
+      },
+      "audio": {
+        "title": "Sound you can look at",
+        "body": "A Python tool that turns a MIDI performance into a piano roll you can watch, frame-synced to the audio. It's the oldest thing here, and the reason this whole page is built around a piano roll.",
+        "opaque": "waveform",
+        "legible": "a score"
+      }
+    }
+  },
+  "work": {
+    "label": "Work",
+    "title": "Selected work",
+    "lead": "Two recent projects in depth, then the earlier ones.",
+    "theHardPart": "The hard part",
+    "disclosureLabel": "How it was built",
+    "roleLabel": "My role",
+    "specsLabel": "At a glance",
     "awardLabel": "Award",
-    "contextLabel": "Context",
+    "ongoing": "Ongoing",
+    "links": {
+      "nexus": "Nexus Mods",
+      "live": "Live site",
+      "code": "Source code"
+    },
+    "roles": {
+      "solo": "Solo",
+      "team": "Team project",
+      "intern": "Internship"
+    },
     "context": {
-      "atim": "Developed during my internship at ATIM"
+      "atim": "Built during my internship at ATIM"
+    },
+    "toi": {
+      "title": "Tale of Immortal, Multiplayer",
+      "kicker": "Co-op and PvP for a single-player game that had no networking at all",
+      "summary": "Tale of Immortal is a Unity cultivation RPG: one player, one battle at a time, compiled to native IL2CPP with no source available. I added 2-to-N-player co-op and PvP to it. It is published on Nexus Mods, the Steam Workshop and the game's own mod store, and translated into 4 languages:",
+      "hard": "Two copies of a deterministic simulation drift apart the moment both players move. I tried day-by-day lockstep first and it corrupted the game's own settle maths, so now the instances run free inside an in-game month and re-converge at a month barrier: freeze, commit on the host, settle deterministically, finalise. Each player owns their own character, the host owns the shared world. Combat is shared by replaying the other player's inputs, never their target. The attacker's machine owns damage, and in PvP a hit only counts if it landed on the victim's own screen.",
+      "disclosure": "The C# was written by an AI coding agent (Claude Code) under my direction. What's mine is the architecture, the reverse engineering, the test and release process, and the workflow that produced it: five specialised subagents, pre-write hooks that block edits to already-validated features, and a running list of assumptions the evidence killed. I built and played every release myself, on two installs.",
+      "role": "Architecture, reverse engineering, testing, releases and community",
+      "specs": {
+        "csharp": "lines of C#",
+        "patches": "runtime patches",
+        "protocol": "message types",
+        "releases": "public releases",
+        "locales": "languages"
+      },
+      "diagram": {
+        "title": "Month barrier",
+        "caption": "Each line climbs through one in-game month, and its slope is that player's speed. Whoever gets there first waits (dashed) until the last one arrives, then the host commits, the month settles identically on every machine, and all three start the next one. Day-by-day lockstep was tried first and broke the game's own settle maths.",
+        "lanes": {
+          "host": "Host",
+          "p2": "Player 2",
+          "p3": "Player 3"
+        },
+        "steps": {
+          "free": "Free simulation",
+          "ready": "All ready",
+          "commit": "Commit",
+          "settle": "Settle",
+          "wait": "waiting"
+        }
+      }
+    },
+    "noita": {
+      "title": "Noita Kirja",
+      "kicker": "A shared grimoire and a live fog-of-war map for a group playing blind",
+      "summary": "Noita is a small game that hides an enormous amount: every material in it really reacts with every other, there's an alchemy to work out, and the lore is written in an alphabet the game never explains. Friends and I play it without looking anything up, so whatever we learn, we have to record ourselves. Noita Kirja is where the group keeps it, mixtures, notes, quests, the alphabet, next to a map each player uncovers automatically while playing, through a small Lua mod that reports their position every second. I rewrote it in two and a half weeks from a desktop tool I'd made for myself, so nobody else had to install anything.",
+      "hard": "The database key sits in a public front end by design, so every rule lives in Postgres: Row Level Security and SECURITY DEFINER functions, with the game mod authenticating through a per-player key stored only as a SHA-256 hash. Exploration is kept as 512-byte bitmaps, and the same bit logic is written twice, once in TypeScript, once in SQL, so the drawn map and the percentage explored can never disagree. The live layer re-subscribes with backoff and resyncs after sleep, network drops and background-tab throttling.",
+      "role": "Design, front end, database, game mod, CI/CD",
+      "constraint": "Constraints I set: free hosting, free database tier, no install and no email address for the non-developers in the group, and no spoilers anywhere.",
+      "fogHint": "Move your pointer to clear the fog",
+      "specs": {
+        "lines": "lines of code",
+        "pages": "pages",
+        "migrations": "SQL migrations",
+        "weeks": "weeks",
+        "cost": "hosting cost"
+      }
     },
     "holoreed": {
       "title": "Holo’Réed",
-      "award": "Best Engineering Project Award — ESIGELEC 2024",
-      "description": "Web platform supporting the monitoring of patients with Parkinson’s disease, combined with a mixed-reality headset experience. I developed the Python backend, its REST API and the MySQL database, along with the web interface used to create and manage personalized exercises."
+      "kicker": "Best Engineering Project, ESIGELEC 2024",
+      "summary": "A web platform for following patients with Parkinson's disease, paired with a mixed-reality headset experience. I built the Python backend, its REST API and the MySQL schema, plus the screen clinicians use to build and adjust each patient's exercises.",
+      "specs": {
+        "award": "school award"
+      }
     },
     "atim": {
-      "title": "IoT Sensor Battery Life Calculator",
-      "description": "Web tool estimating how long an IoT sensor will run on its batteries, based on its type, measurement and transmission configuration and operating conditions. Published by ATIM as a public product page."
+      "title": "IoT sensor battery calculator",
+      "kicker": "Published by ATIM as a product page",
+      "summary": "A tool that estimates how long an IoT sensor will run on its batteries from its type, its measurement and transmission settings and its operating conditions. It replaced a spreadsheet. I wrote the consumption model, worked out the supported sensor ranges, then gave the web version a Node.js API and built a C++/Qt desktop client on top of it.",
+      "specs": {
+        "ranges": "sensor ranges"
+      }
     },
     "piano": {
-      "title": "Piano Roll Generator",
-      "description": "Python desktop application that imports MIDI files and generates synchronized animated piano roll videos with sound."
+      "title": "Piano roll generator",
+      "kicker": "Where the motif on this page comes from",
+      "summary": "A Python desktop app that imports a MIDI file and renders a synchronised animated piano roll video with sound. Written because I wanted to see what I was playing."
     }
   },
-  "skills": {
-    "title": "Tech Stack",
-    "intro": "Technologies I have used in professional, academic or personal projects, grouped by how central they are to my work.",
+  "trace": {
+    "label": "Timeline",
+    "title": "Trace",
+    "lead": "Seven years on one line, from prépa to now.",
+    "note": "Engineering degree awarded in March 2026, after four months in Taipei. Since then: job applications, a registered micro-entreprise, and the two projects above.",
+    "lanes": {
+      "school": "School",
+      "work": "Work",
+      "build": "Built",
+      "life": "Other"
+    },
+    "present": "now",
+    "items": {
+      "cpge": {
+        "title": "CPGE PTSI / PT",
+        "short": "CPGE",
+        "org": "Lycée Vaucanson, Grenoble",
+        "detail": "Preparatory classes for the French engineering schools, physics and engineering science track."
+      },
+      "esigelec": {
+        "title": "Engineering degree in computer science",
+        "short": "ESIGELEC",
+        "org": "ESIGELEC, Rouen",
+        "detail": "C.E.R.T. specialisation, cybersecurity and networks. Diploma awarded March 2026."
+      },
+      "bde": {
+        "title": "Vice-President, student union",
+        "short": "BDE Apollo",
+        "org": "BDE Apollo, ESIGELEC",
+        "detail": "Budget, events and a team of volunteers for a year."
+      },
+      "atim": {
+        "title": "R&D developer",
+        "short": "ATIM",
+        "org": "ATIM, IoT sensors and M2M",
+        "detail": "Built the battery-life estimator that ATIM later published as a product page."
+      },
+      "holoreed": {
+        "title": "Holo’Réed",
+        "short": "Holo’Réed",
+        "org": "ESIGELEC engineering project",
+        "detail": "Patient monitoring platform for Parkinson's disease. Best Engineering Project of the year."
+      },
+      "reekon": {
+        "title": "R&D software developer",
+        "short": "Reekon",
+        "org": "Reekon Security, Taipei",
+        "detail": "Four months inside a large open-source AI platform, in English, eight thousand kilometres from home."
+      },
+      "diploma": {
+        "title": "Diploma awarded",
+        "short": "Diploma",
+        "org": "ESIGELEC",
+        "detail": "Defended in February, graduated in March."
+      },
+      "micro": {
+        "title": "Micro-entreprise registered",
+        "short": "Micro-entreprise",
+        "org": "France",
+        "detail": "Registered in April 2026, so freelance work can be invoiced immediately."
+      },
+      "toi": {
+        "title": "Tale of Immortal, Multiplayer",
+        "short": "Tale of Immortal",
+        "org": "Published on Nexus Mods and the Steam Workshop",
+        "detail": "Eleven releases so far, still going."
+      },
+      "noita": {
+        "title": "Noita Kirja",
+        "short": "Noita Kirja",
+        "org": "Shared web app for a group of players",
+        "detail": "Designed, built and shipped in two and a half weeks."
+      }
+    },
+    "experienceTitle": "In more detail",
+    "experience": {
+      "reekon": {
+        "role": "R&D software developer, AI platform",
+        "company": "Reekon Security",
+        "location": "Taipei, Taiwan",
+        "period": "September – December 2025",
+        "type": "Engineering internship, R&D team",
+        "summary": "Adapting and extending an AI assistant platform built on Open WebUI, inside a large open-source codebase that kept receiving upstream updates.",
+        "bullets": [
+          "I extended the Python backend with new tables, explicit assistant-to-model associations and persisted UI configuration, which turned a single-assistant tool into a real multi-assistant architecture.",
+          "I wrote the pipe functions that connect the platform to internal and external language models, with response streaming and output limiting so the interface stayed responsive.",
+          "I made the prompting dynamic, so system prompts and behaviour follow whichever assistant and model you pick.",
+          "I built Svelte interfaces whose forms are generated from JSON/YAML definitions, which keeps the technical structures away from the people who shouldn't have to read them.",
+          "I compared WireGuard, Tailscale and Headscale, then moved the AWS infrastructure (EC2, VPC, security groups) behind a self-hosted Headscale VPN and brought the running cost down."
+        ]
+      },
+      "atim": {
+        "role": "R&D developer",
+        "company": "ATIM",
+        "location": "France",
+        "period": "June – September 2023",
+        "type": "R&D internship",
+        "summary": "A tool estimating the battery life of IoT sensors from their configuration, later released as a public product page.",
+        "bullets": [
+          "I implemented the consumption model: measurement count, logging, send frequency, transmission, reception and sleep draw, thresholds, temperature and battery capacity.",
+          "I modelled the supported sensor ranges and computed frame size and frame count, which automated calculations the team had been doing in Excel.",
+          "I extended the first web version with a Node.js API, then wrote a C++/Qt desktop client that talks to it.",
+          "I fixed the CORS, Linux compatibility and filesystem path problems that splitting client from API introduced."
+        ]
+      }
+    },
+    "inspector": "Selected"
+  },
+  "instruments": {
+    "label": "Stack",
+    "title": "Instruments",
+    "lead": "Nothing is listed here without a project behind it. Pick a project and you'll see exactly what it used.",
+    "usedOn": "Used on",
     "groups": {
-      "core": "Core",
-      "backend": "Backend",
-      "frontend": "Frontend",
-      "databases": "Databases",
-      "cloud": "Cloud & DevOps",
-      "ai": "AI",
-      "other": "Also used"
-    }
-  },
-  "education": {
-    "title": "Education",
-    "esigelec": {
-      "degree": "Engineering degree in computer science",
-      "school": "ESIGELEC — Graduate School of Engineering",
-      "location": "Rouen, France",
-      "period": "2021 – 2025",
-      "detail": "C.E.R.T. specialization — Cybersecurity and Networks. Vice-President of the student union (BDE Apollo), 2022–2023."
+      "languages": "Languages",
+      "backend": "Backend & data",
+      "frontend": "Front end",
+      "infra": "Infrastructure",
+      "reversing": "Reverse engineering",
+      "ai": "AI, in practice"
     },
-    "cpge": {
-      "degree": "CPGE PTSI / PT",
-      "school": "Lycée Vaucanson",
-      "location": "Grenoble, France",
-      "period": "2019 – 2021",
-      "detail": "Preparatory classes for French engineering schools, physics and engineering science track."
+    "notes": {
+      "ai": "Written by an AI coding agent under my direction, see the disclosure on Tale of Immortal."
     },
-    "languagesTitle": "Languages",
+    "alsoTitle": "Covered in coursework, not yet shipped",
+    "languagesTitle": "Spoken",
     "languages": {
       "french": {
         "name": "French",
@@ -125,38 +294,68 @@
       },
       "english": {
         "name": "English",
-        "level": "Professional working proficiency"
+        "level": "B2, worked four months in English in Taipei"
       }
-    }
+    },
+    "allLabel": "Everything"
   },
-  "cv": {
-    "title": "Resume",
-    "intro": "A one-page summary of my education, experience and skills.",
-    "download": "Download my resume (EN)",
-    "downloadOther": "Version française (PDF)"
-  },
-  "contact": {
-    "title": "Contact",
-    "intro": "Available for backend and full-stack roles. The quickest way to reach me is by email.",
+  "signal": {
+    "label": "Contact",
+    "title": "Signal",
+    "lead": "Email is the fastest way to reach me. I answer in French or English, usually the same day.",
+    "availabilityTitle": "Availability",
+    "open": {
+      "cdi": "Permanent roles (CDI)",
+      "vie": "V.I.E.",
+      "freelance": "Freelance"
+    },
+    "regions": {
+      "europe": "Europe",
+      "asia": "Asia"
+    },
+    "regionsLabel": "Open to relocation",
+    "microLabel": "Micro-entreprise registered since April 2026, able to invoice.",
     "email": "Email",
     "phone": "Phone",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "location": "Location"
+    "location": "Based in",
+    "copy": "Copy",
+    "copied": "Copied",
+    "cvTitle": "Resume",
+    "cvIntro": "One page, both languages.",
+    "cvEn": "Resume (EN, PDF)",
+    "cvFr": "CV (FR, PDF)"
   },
   "contactForm": {
-    "legend": "Send me a message",
-    "name": "Your Name",
-    "email": "Your Email",
-    "phone": "Your Phone (optional)",
-    "message": "Your Message",
+    "legend": "Or write from here",
+    "name": "Your name",
+    "email": "Your email",
+    "phone": "Your phone (optional)",
+    "message": "Your message",
     "send": "Send",
     "sending": "Sending…",
-    "success": "Message sent!",
-    "error": "Something went wrong. Please try again."
+    "success": "Message sent. Thanks, I'll reply shortly.",
+    "error": "That didn't go through. Email me directly at fugierlou@gmail.com."
   },
   "footer": {
-    "builtWith": "Built with React, Vite and i18next. Source code on GitHub.",
-    "rights": "All rights reserved."
+    "colophon": "Built with React, Vite and Sass. Score draws its piano roll, timeline and sound by hand in Canvas 2D and Web Audio, no animation library, no audio files. Travel adds a three.js stage, loaded only in that version.",
+    "source": "Source on GitHub",
+    "rights": "All rights reserved.",
+    "madeIn": "Villard-de-Lans, France"
+  },
+  "variants": {
+    "label": "Architecture",
+    "score": {
+      "name": "Score",
+      "tag": "A document. Vertical, editorial, ink and lantern gold, a piano roll behind the name."
+    },
+    "travel": {
+      "name": "Travel",
+      "tag": "A journey. Ten stops on a line through a landscape, one per project, fly between them, no page scroll."
+    }
+  },
+  "travel": {
+    "next": "Next"
   }
 }

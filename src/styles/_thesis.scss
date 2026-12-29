@@ -1,0 +1,185 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// ---------------------------------------------------------------------------
+// Chapter 02 — the argument, and the line that performs it.
+// ---------------------------------------------------------------------------
+
+.thesis__body {
+  display: grid;
+  gap: 1.4rem;
+  max-width: 62ch;
+}
+
+.thesis__lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  line-height: 1.28;
+  color: var(--text-strong);
+}
+
+.thesis__text {
+  color: var(--text-muted);
+}
+
+.thesis__decoder {
+  margin-top: 1.4rem;
+  padding: 1.6rem 1.8rem;
+  border-left: 2px solid var(--accent, var(--gold));
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--accent, var(--gold)) 7%, transparent),
+    transparent 70%
+  );
+}
+
+.thesis__decoded {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.6vw, 1.85rem);
+  line-height: 1.35;
+  color: var(--text-strong);
+}
+
+.thesis__hint {
+  margin-top: 0.8rem;
+  @include label(0.6rem);
+}
+
+// The glyph-by-glyph decode. The real character is always in the box and
+// always sets the width — the cipher glyph is layered on top of it — so the
+// line never reflows while it resolves.
+.decoder {
+  margin: 0;
+}
+
+.decoder__char {
+  position: relative;
+  display: inline-block;
+
+  // A plain space, so it can end a line and disappear there.
+  &[data-char=' '] {
+    display: inline;
+  }
+}
+
+.decoder__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.decoder__real {
+  opacity: 0;
+  transition: opacity 0.3s $ease;
+
+  .is-clear > & {
+    opacity: 1;
+  }
+}
+
+.decoder__mask {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74em;
+  line-height: 1;
+  color: var(--text-muted);
+  opacity: 0.8;
+  transition: opacity 0.3s $ease;
+
+  .is-clear > & {
+    opacity: 0;
+  }
+}
+
+// --- Evidence --------------------------------------------------------------
+
+// Separators are borders on the cells, not a background showing through a
+// 1px gap: the cells fade in, and a gap technique would show the page a grey
+// slab until they did.
+.thesis__evidence {
+  display: grid;
+  margin-top: var(--block-gap);
+  border-block: 1px solid var(--line);
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.evidence + .evidence {
+  border-top: 1px solid var(--line);
+
+  @media (min-width: $bp-md) {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+
+.evidence {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 2rem clamp(1rem, 2.4vw, 2rem);
+  background: var(--bg);
+  transition: background-color var(--dur) $ease;
+
+  &:hover {
+    background: var(--bg-raised);
+  }
+}
+
+.evidence__transform {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.evidence__opaque {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--text-muted) 55%, transparent);
+}
+
+.evidence__arrow {
+  color: var(--accent, var(--gold));
+  transform: translateX(-4px);
+  opacity: 0;
+  transition:
+    transform 0.6s $ease-out 0.25s,
+    opacity 0.6s $ease-out 0.25s;
+
+  .is-revealed & {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.evidence__legible {
+  color: var(--accent, var(--gold));
+  font-weight: 500;
+}
+
+.evidence__title {
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 400;
+}
+
+.evidence__body {
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--text-muted);
+}
+
+// Which project this piece of evidence comes from. Every claim on the page
+// names its source; this is the smallest instance of that rule.
+.evidence__source {
+  margin-top: 0.3rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+  @include label(0.56rem);
+}

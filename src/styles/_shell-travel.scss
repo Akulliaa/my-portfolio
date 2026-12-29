@@ -1,0 +1,520 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// ===========================================================================
+// The TRAVEL shell.
+//
+// A fixed cockpit. Nothing on this page scrolls the document: the viewport is
+// the window, the world moves behind it, and each stop's panel is swapped in
+// when you arrive. The only scrolling that exists is *inside* a panel that is
+// taller than the window.
+// ===========================================================================
+
+.trv {
+  position: fixed;
+  inset: 0;
+  // Not `hidden`, which the browser can still scroll to reach a focused element,
+  // pushing the header off the top.
+  overflow: clip;
+  background: var(--bg);
+}
+
+.trv__world {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  .stage__gl {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+// Without WebGL there is no corridor, so the room becomes a flat ruled
+// surface instead of an empty white rectangle.
+.trv__fallback {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 108px 108px;
+}
+
+// A blur over the 3D view has to be recomputed on every frame it draws. These
+// labels already have a nearly solid background, so they do without.
+.trv {
+  .fog__hint,
+  .card__award {
+    backdrop-filter: none;
+  }
+
+  // This shell is the default, so the way to the other one must exist on a
+  // phone too: there it is just the two dots.
+  .variants {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+  }
+
+  @media (max-width: 939px) {
+    .variants__item {
+      padding: 0.6rem;
+    }
+
+    .variants__name {
+      display: none;
+    }
+  }
+
+  @media (max-width: $bp-sm) {
+    .trv__who {
+      display: none;
+    }
+
+    .trv__controls {
+      gap: 0.2rem;
+    }
+  }
+}
+
+// --- chrome ---------------------------------------------------------------
+
+.trv__bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem clamp(1rem, 3vw, 2.2rem);
+}
+
+.trv__ident {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+}
+
+.trv__mark {
+  @include label(0.6rem);
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  letter-spacing: 0.08em;
+}
+
+.trv__who {
+  @include label(0.66rem);
+  color: var(--text);
+}
+
+.trv__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+// --- stops ----------------------------------------------------------------
+
+.trv__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.trv__stop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: 0.8rem;
+  padding: clamp(4.5rem, 10vh, 7rem) clamp(1.2rem, 5vw, 4.5rem) clamp(5rem, 12vh, 8rem);
+  // Each stop sits on the opposite side of the frame from its object, so the
+  // glass is never behind the words.
+  width: min(58%, 54rem);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 2.5rem, 0);
+  transition:
+    opacity 0.5s $ease,
+    transform 0.6s $ease,
+    visibility 0s linear 0.6s;
+
+  // The landscape runs behind the text, so each panel brings its own haze,
+  // fading out before it reaches the object on the other side.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--bg) 82%, transparent) 55%,
+      transparent
+    );
+  }
+
+  &[data-side='right'] {
+    left: auto;
+    right: 0;
+
+    &::before {
+      transform: scaleX(-1);
+    }
+  }
+
+  &[data-state='here'] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+
+    // Only the text itself takes the pointer. The box around it reaches under
+    // the object, and would block the piano's first keys.
+    > .trv__marker,
+    > .trv__pane {
+      pointer-events: auto;
+    }
+
+    transition:
+      opacity 0.55s $ease 0.25s,
+      transform 0.7s $ease 0.25s,
+      visibility 0s;
+  }
+
+  // Leaving a stop throws its panel the way you are travelling.
+  &[data-state='behind'] {
+    transform: translate3d(0, -2.5rem, 0);
+  }
+}
+
+.trv__marker {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+.trv__markerNum {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.34em;
+  white-space: nowrap;
+  color: var(--gold);
+}
+
+.trv__markerName {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.6rem, min(4vw, 6svh), 3rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--text-strong);
+}
+
+// The panel. Scrolls only when its chapter is taller than the window, and
+// says so with a hairline rule rather than a scrollbar trough.
+.trv__pane {
+  min-height: 0;
+  max-height: min(64svh, 44rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  --shell: 100%;
+  // A panel taller than its box fades out at the bottom edge instead of
+  // being guillotined, which is the only hint needed that it carries on.
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent 100%);
+  // Room for that fade, so the last line clears it once scrolled to the end.
+  padding-bottom: 3.25rem;
+
+  .chapter {
+    padding: 0;
+  }
+
+  .chapter__head {
+    // The marker above already names the stop.
+    display: none;
+  }
+
+  .hero {
+    min-height: 0;
+    padding: 0;
+    display: block;
+  }
+
+  .hero__content {
+    width: 100%;
+    // On a phone `score` leaves room above for its piano roll; not here.
+    padding-block: 0;
+  }
+
+  // One project per stop, in half a window: stack everything, picture first
+  // and full width. Side by side left the screenshots at 230px.
+  .case {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .case__grid,
+  .case__head,
+  .work__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case__head {
+    margin-bottom: 1.2rem;
+  }
+
+  .case__visual {
+    position: static;
+  }
+
+  .work__grid {
+    margin-top: 0;
+  }
+
+  .card__media {
+    aspect-ratio: auto;
+
+    img {
+      height: auto;
+    }
+  }
+
+  // The marker above already carries the title and the count.
+  .case__index,
+  .card__index,
+  .case__title,
+  .card__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  // Both made for `score`: here the veil is a white patch, and the scroll cue
+  // sits at the end of the panel, where there is nothing left to scroll.
+  .hero__scroll,
+  .hero__veil {
+    display: none;
+  }
+
+  // The panel is half a window wide. Two columns squeezed the email address
+  // down to one letter per line.
+  .signal__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// --- the line -------------------------------------------------------------
+
+.line {
+  position: absolute;
+  left: clamp(1rem, 3vw, 2.2rem);
+  bottom: clamp(1.2rem, 4vh, 2.4rem);
+  z-index: 4;
+
+  ol {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // The connecting rail: this is a line you travel along, so draw the line.
+  li + li::before {
+    content: '';
+    display: block;
+    width: clamp(0.5rem, 1.2vw, 1.4rem);
+    height: 1px;
+    background: var(--line-strong);
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.25rem;
+  }
+
+  li.is-here {
+    .line__dot {
+      width: 11px;
+      height: 11px;
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .line__num,
+    .line__label {
+      color: var(--text-strong);
+    }
+
+    .line__label {
+      max-width: 14rem;
+      opacity: 1;
+    }
+  }
+}
+
+.line__dot {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--bg);
+  transition:
+    width var(--dur) $ease,
+    height var(--dur) $ease,
+    background var(--dur) $ease,
+    border-color var(--dur) $ease;
+}
+
+.line__num {
+  @include label(0.56rem);
+}
+
+// Only the stop you are at is named, plus every project when there is room:
+// those are what people came for.
+.line__label {
+  @include label(0.56rem);
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    max-width var(--dur) $ease,
+    opacity var(--dur) $ease;
+}
+
+.line button:hover .line__label,
+.line button:focus-visible .line__label {
+  max-width: 14rem;
+  opacity: 1;
+}
+
+@media (min-width: 1200px) {
+  .line li[data-project] .line__label {
+    max-width: 14rem;
+    opacity: 1;
+  }
+}
+
+.trv__next {
+  position: absolute;
+  right: clamp(1rem, 3vw, 2.2rem);
+  bottom: clamp(1.2rem, 4vh, 2.4rem);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--bg-glass);
+  border: 1px solid var(--line-strong);
+  @include label(0.62rem);
+  color: var(--text-strong);
+  transition: border-color var(--dur) $ease;
+
+  &:hover {
+    border-color: var(--gold);
+  }
+
+  // Fills while you keep scrolling past the end of a panel (see useTravel).
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(var(--push, 0));
+    transform-origin: left;
+    transition: transform var(--dur-fast) $ease;
+  }
+}
+
+.trv__nextLabel {
+  color: var(--text-muted);
+}
+
+// --- narrow ---------------------------------------------------------------
+
+@media (max-width: $bp-md) {
+  .trv__stop,
+  .trv__stop[data-side='right'] {
+    width: auto;
+    inset: 0;
+    padding-bottom: clamp(6rem, 18vh, 9rem);
+
+    // Clear at the top, where the object sits beside the title.
+    &::before {
+      transform: none;
+      background: linear-gradient(
+        to bottom,
+        transparent 16%,
+        color-mix(in srgb, var(--bg) 82%, transparent) 24%
+      );
+    }
+  }
+
+  .trv__pane {
+    max-height: 56svh;
+  }
+
+  // Leave the corner beside the title to the object.
+  .trv__marker {
+    flex-direction: column;
+    gap: 0.4rem;
+    max-width: calc(100% - 7rem);
+  }
+
+  .trv__markerName {
+    font-size: 1.5rem;
+  }
+
+  .trv__next {
+    bottom: clamp(4rem, 10vh, 5.5rem);
+  }
+
+  .line__num {
+    display: none;
+  }
+
+  .line__label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trv__stop {
+    transition:
+      opacity 0.001s,
+      visibility 0.001s;
+    transform: none;
+  }
+
+  .trv__stop[data-state='behind'] {
+    transform: none;
+  }
+}

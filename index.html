@@ -4,13 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Lou Fugier | Software Developer</title>
+    <title>Lou Fugier, Software engineer, backend &amp; full-stack</title>
     <meta
       name="description"
-      content="Portfolio of Lou Fugier, a backend and full-stack software developer working with Python, JavaScript/TypeScript, APIs, cloud, Docker and AI integrations."
+      content="Lou Fugier, junior software engineer. Backend and full-stack: Python, TypeScript, APIs, Postgres, Docker. Multiplayer mod for a closed-source Unity game, real-time web app on a free tier."
     />
     <meta name="author" content="Lou Fugier" />
-    <meta name="theme-color" content="#070b14" />
+    <meta name="theme-color" content="#0d100f" />
 
     <!-- Search engine ownership verification. Public tokens, safe to commit. -->
     <meta
@@ -22,21 +22,29 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="canonical" href="https://akulliaa.github.io/my-portfolio/" />
 
-    <!-- Social preview. TODO: add an og:image (1200x630) once an image is available. -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://akulliaa.github.io/my-portfolio/" />
-    <meta property="og:title" content="Lou Fugier | Software Developer" />
+    <meta property="og:title" content="Lou Fugier, I make opaque systems legible." />
     <meta
       property="og:description"
-      content="Backend and full-stack software developer: Python, JavaScript/TypeScript, APIs, cloud, Docker and AI integrations."
+      content="Junior software engineer, backend and full-stack. Multiplayer for a closed-source Unity game, a real-time web app on a free tier, and a piano roll that started it all."
     />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://akulliaa.github.io/my-portfolio/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lou Fugier, I make opaque systems legible." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lou Fugier, I make opaque systems legible." />
+    <meta
+      name="twitter:description"
+      content="Junior software engineer, backend and full-stack. Multiplayer for a closed-source Unity game, a real-time web app on a free tier."
+    />
+    <meta name="twitter:image" content="https://akulliaa.github.io/my-portfolio/og.png" />
 
     <!--
-      Structured data: tells search engines this page represents a person, and
-      links it to the same person's other profiles. This is what lets Google
-      associate the name "Lou Fugier" with this site as an entity.
+      Structured data: tells search engines this page represents a person and
+      links it to the same person's other profiles.
       Only verifiable facts here — no invented awards, dates or accounts.
     -->
     <script type="application/ld+json">
@@ -47,9 +55,14 @@
         "givenName": "Lou",
         "familyName": "Fugier",
         "url": "https://akulliaa.github.io/my-portfolio/",
-        "jobTitle": "Software Developer",
-        "description": "Backend and full-stack software developer working with Python, JavaScript/TypeScript, REST APIs, cloud infrastructure and AI integrations.",
+        "jobTitle": "Software engineer",
+        "description": "Junior software engineer working on backend and full-stack development: Python, TypeScript, REST APIs, PostgreSQL, Docker and AWS.",
         "email": "mailto:fugierlou@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Villard-de-Lans",
+          "addressCountry": "FR"
+        },
         "alumniOf": {
           "@type": "CollegeOrUniversity",
           "name": "ESIGELEC",
@@ -60,17 +73,21 @@
           "Backend development",
           "Full-stack web development",
           "Python",
-          "JavaScript",
           "TypeScript",
+          "JavaScript",
           "REST APIs",
+          "PostgreSQL",
           "Docker",
           "AWS",
           "Linux",
+          "Reverse engineering",
+          "Network protocol design",
           "Large language model integration"
         ],
         "sameAs": [
           "https://github.com/Akulliaa",
-          "https://www.linkedin.com/in/lou-fugier-828b8a268/"
+          "https://www.linkedin.com/in/lou-fugier-828b8a268/",
+          "https://www.nexusmods.com/taleofimmortal/mods/87"
         ]
       }
     </script>
@@ -78,25 +95,25 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Rajdhani:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600&family=Inter:wght@400;500;600;700;800&family=Zen+Old+Mincho:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="dark">
+  <body class="dark" data-variant="travel">
     <script>
-      // Applies the stored (or system) theme before first paint, so a light-theme
-      // visitor does not see a dark flash. Kept in sync with src/hooks/useTheme.js.
+      // Applies the visitor's own choices before first paint, so somebody who
+      // picked light does not get a flash of dark. Dark `travel` otherwise.
+      // Kept in sync with src/hooks/useTheme.js and useVariant.js.
       (function () {
         try {
-          var stored = localStorage.getItem('portfolio-theme')
           var theme =
-            stored === 'light' || stored === 'dark'
-              ? stored
-              : window.matchMedia('(prefers-color-scheme: light)').matches
-                ? 'light'
-                : 'dark'
+            localStorage.getItem('portfolio-theme-choice') === 'light' ? 'light' : 'dark'
           document.body.className = theme
           document.documentElement.style.colorScheme = theme
+
+          var variant = localStorage.getItem('portfolio-variant-choice')
+          document.body.dataset.variant =
+            variant === 'score' ? variant : 'travel'
         } catch (e) {
           /* keep the default dark theme */
         }

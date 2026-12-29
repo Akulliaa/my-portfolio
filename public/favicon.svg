@@ -1,8 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LF">
-  <rect width="64" height="64" rx="12" fill="#070b14"/>
-  <rect x="3.5" y="3.5" width="57" height="57" rx="9.5" fill="none" stroke="#00ffff" stroke-width="2"/>
-  <g fill="none" stroke-width="6" stroke-linecap="square">
-    <path d="M18 17 V47 H32" stroke="#00ffff"/>
-    <path d="M40 47 V17 H54 M40 32 H51" stroke="#ff00ff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Lou Fugier">
+  <!-- The hero in miniature: notes arriving at a keyboard. -->
+  <rect width="64" height="64" rx="11" fill="#08070c"/>
+  <g fill="#2b2437">
+    <rect x="14" y="10" width="9" height="6"/>
+    <rect x="14" y="24" width="9" height="6"/>
+    <rect x="14" y="38" width="9" height="6"/>
+    <rect x="14" y="52" width="9" height="4"/>
+  </g>
+  <g fill="#0d0a14">
+    <rect x="14" y="17" width="9" height="6"/>
+    <rect x="14" y="31" width="9" height="6"/>
+    <rect x="14" y="45" width="9" height="6"/>
+  </g>
+  <rect x="23" y="8" width="2" height="48" fill="#f5b544"/>
+  <g>
+    <rect x="25" y="11" width="24" height="4" rx="2" fill="#f5b544"/>
+    <rect x="25" y="25" width="15" height="4" rx="2" fill="#f5b544" opacity=".72"/>
+    <rect x="25" y="39" width="29" height="4" rx="2" fill="#9a78ff"/>
+    <rect x="25" y="52" width="12" height="4" rx="2" fill="#ff5c47" opacity=".85"/>
   </g>
 </svg>

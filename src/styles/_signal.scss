@@ -1,0 +1,235 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// ---------------------------------------------------------------------------
+// Chapter 06 — availability, channels, résumé, form.
+// ---------------------------------------------------------------------------
+
+.signal__grid {
+  display: grid;
+  gap: 1.6rem;
+
+  @media (min-width: $bp-lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.signal__availability {
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  @include panel;
+  @include brackets(16px, -1px);
+}
+
+.signal__h3 {
+  @include label(0.62rem);
+  color: var(--accent, var(--gold));
+}
+
+.signal__open {
+  display: grid;
+  gap: 0.5rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+    color: var(--text-strong);
+  }
+}
+
+.signal__micro {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--line-strong);
+}
+
+.signal__siret {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  white-space: nowrap;
+  color: var(--text-strong);
+}
+
+.signal__regions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.signal__regionsLabel {
+  @include label(0.58rem);
+}
+
+.signal__cv {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.signal__cvIntro {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.signal__cvLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.signal__channels {
+  ul {
+    display: grid;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: auto minmax(5.5rem, auto) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.95rem 1.1rem;
+    background: var(--bg-raised);
+    transition: background-color var(--dur) $ease;
+
+    + li {
+      border-top: 1px solid var(--line);
+    }
+
+    &:hover {
+      background: var(--bg);
+    }
+  }
+}
+
+.signal__channelIcon {
+  display: grid;
+  place-items: center;
+  color: var(--accent, var(--gold));
+  opacity: 0.8;
+}
+
+.signal__channelLabel {
+  @include label(0.56rem);
+}
+
+.signal__channelValue {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--text-strong);
+  overflow-wrap: anywhere;
+
+  &:is(a):hover {
+    color: var(--accent, var(--gold));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  @include label(0.54rem);
+
+  &:hover {
+    color: var(--accent, var(--gold));
+    border-color: var(--accent, var(--gold));
+  }
+}
+
+// --- Form ------------------------------------------------------------------
+
+.contact-form {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1.6rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  @include panel;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .contact-form__legend,
+    textarea,
+    button,
+    .contact-form__status {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.contact-form__legend {
+  @include label(0.62rem);
+  color: var(--accent, var(--gold));
+  margin-bottom: 0.3rem;
+}
+
+.contact-form {
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.8rem 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.94rem;
+    transition:
+      border-color var(--dur-fast) $ease,
+      background-color var(--dur-fast) $ease;
+
+    &::placeholder {
+      color: var(--text-muted);
+      opacity: 0.8;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--accent, var(--gold));
+      background: var(--bg-sunken);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 7rem;
+  }
+
+  button {
+    justify-self: start;
+  }
+}
+
+.contact-form__status {
+  min-height: 1.2rem;
+  font-size: 0.86rem;
+
+  &--success {
+    color: var(--accent, var(--gold));
+  }
+
+  &--error {
+    color: var(--cinnabar);
+  }
+}

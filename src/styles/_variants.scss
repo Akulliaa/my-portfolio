@@ -1,0 +1,243 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// ---------------------------------------------------------------------------
+// Two art directions.
+//
+// `score` is the default and lives in _tokens.scss. `render` redefines the
+// same custom properties and then adjusts the handful of things a palette
+// cannot carry: the typefaces, the corner radius, the surface treatment and
+// the type scale the direction needs to feel like itself.
+//
+// Nothing below changes a word of content or a line of layout logic.
+// ---------------------------------------------------------------------------
+
+// --- The switch ------------------------------------------------------------
+
+.variants {
+  display: none;
+
+  @media (min-width: 940px) {
+    display: flex;
+    gap: 2px;
+    margin-right: 0.4rem;
+    padding: 2px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+  }
+}
+
+.variants__item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.7rem;
+  border-radius: 100px;
+  @include label(0.56rem);
+  transition:
+    color var(--dur-fast) $ease,
+    background-color var(--dur-fast) $ease;
+
+  &:hover {
+    color: var(--text);
+  }
+
+  &.is-on {
+    background: var(--bg-raised);
+    color: var(--text-strong);
+  }
+}
+
+.variants__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+
+  &[data-variant='score'] {
+    background: linear-gradient(135deg, #f5b544 50%, #9a78ff 50%);
+  }
+  &[data-variant='travel'] {
+    background: linear-gradient(135deg, #5ad5be 50%, #eb99cb 50%);
+  }
+}
+
+.sheet__variants {
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  margin-bottom: 2rem;
+
+  .variants {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+    border: 0;
+    padding: 0;
+  }
+
+  .variants__item {
+    border: 1px solid var(--line);
+    padding: 0.5rem 0.9rem;
+  }
+}
+
+.sheet__variantsLabel {
+  @include label(0.56rem);
+}
+
+// ===========================================================================
+// RENDER — a technological exhibition.
+//
+// Palette sampled directly from the reference film: a faintly green-cooled
+// white ground, a pale technical grid, near-black type at poster weight, and
+// accents that only ever appear as translucent material or small plates —
+// never as glowing lines on black.
+// ===========================================================================
+
+body[data-variant='travel'] {
+  --font-display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius: 0px;
+  --radius-lg: 0px;
+
+  // The exhibition is lit. Dark mode is a courtesy, not the design: it keeps
+  // the same geometry and only drops the room lights.
+  &.light {
+    --bg: #ffffff;
+    --bg-raised: #f7faf8;
+    --bg-sunken: #eef3f0;
+    --bg-glass: rgba(255, 255, 255, 0.86);
+
+    --text: #1d2321;
+    --text-strong: #060709;
+    --text-muted: #6a7572;
+
+    --line: #e7eeec;
+    --line-strong: #c3d2cc;
+
+    --gold: #1f6b52;
+    --violet: #6e78d8;
+    --cinnabar: #d4618f;
+    --on-accent: #ffffff;
+    --grain: 0;
+
+    --canvas-mode: light;
+    --canvas-ink: #ffffff;
+    --canvas-ink-soft: #f3faf6;
+    --canvas-line: #e7eeec;
+    --canvas-line-strong: #c3d2cc;
+    --canvas-key: #f7faf8;
+    --canvas-key-dark: #d8e3de;
+    --canvas-gold: #1f6b52;
+    --canvas-violet: #6e78d8;
+    --canvas-cinnabar: #d4618f;
+    --canvas-text: #060709;
+    --canvas-muted: #6a7572;
+  }
+
+  &.dark {
+    --bg: #0d100f;
+    --bg-raised: #151a18;
+    --bg-sunken: #070909;
+    --bg-glass: rgba(21, 26, 24, 0.82);
+
+    --text: #dbe3e0;
+    --text-strong: #ffffff;
+    --text-muted: #8c9a96;
+
+    --line: rgba(219, 227, 224, 0.14);
+    --line-strong: rgba(219, 227, 224, 0.3);
+
+    --gold: #5ad5be;
+    --violet: #add9ee;
+    --cinnabar: #eb99cb;
+    --on-accent: #0d100f;
+    --grain: 0.03;
+
+    --canvas-mode: dark;
+    --canvas-ink: #0d100f;
+    --canvas-ink-soft: #151a18;
+    --canvas-line: #222a27;
+    --canvas-line-strong: #36423e;
+    --canvas-key: #1b2220;
+    --canvas-key-dark: #0a0d0c;
+    --canvas-gold: #5ad5be;
+    --canvas-violet: #add9ee;
+    --canvas-cinnabar: #eb99cb;
+    --canvas-text: #dbe3e0;
+    --canvas-muted: #8c9a96;
+  }
+
+  // Poster weight. The film sets two or three short lines, very heavy, very
+  // black, with the leading pulled tight — and nothing else on screen.
+  //
+  // Sized against viewport height as well as width: a wide, short laptop is
+  // the case where type that fits horizontally still pushes the buttons off
+  // the bottom of the hero.
+  .hero__name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.8rem, min(11vw, 15svh), 9rem);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    color: var(--text-strong);
+  }
+
+  .hero__thesis {
+    font-family: var(--font-display);
+    font-style: normal;
+    font-weight: 600;
+    font-size: clamp(1.1rem, min(2.1vw, 3svh), 1.7rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--text-strong);
+  }
+
+  .hero__intro {
+    max-width: 44ch;
+  }
+
+  .chapter__title,
+  .rsh__cardTitle {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--text-strong);
+  }
+
+  .chapter {
+    padding-inline: clamp(1.2rem, 4vw, 3.4rem);
+  }
+
+  // Square corners throughout: this direction draws plates and frames, not
+  // rounded cards.
+  .card,
+  .case,
+  .panel,
+  .btn,
+  .diagram,
+  .contact-form input,
+  .contact-form textarea {
+    border-radius: 0;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// On a narrow screen every variant uses the same arrangement — the stage is a
+// band across the top and the type sits under it. This has to come last: each
+// variant redefines the veil for its own desktop composition, and both of
+// those are wrong for a phone.
+// ---------------------------------------------------------------------------
+
+@media (max-width: $bp-md) {
+  body[data-variant] .hero__veil {
+    background: linear-gradient(
+      to bottom,
+      transparent 0,
+      color-mix(in srgb, var(--bg) 26%, transparent) calc(var(--stage-band) * 0.55),
+      var(--bg) var(--stage-band)
+    );
+  }
+}

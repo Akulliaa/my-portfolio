@@ -1,0 +1,476 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// ---------------------------------------------------------------------------
+// Chapter 04 — the timeline.
+//
+// One list in the markup. Below $bp-md it stays a list with every detail in
+// it; above, the same elements are positioned into lanes on a shared time
+// axis and the inspector underneath carries the detail.
+//
+// Nothing floats over the chart any more. A popover anchored to a bar gets
+// clipped by whatever ancestor happens to have a clip, lands off-screen for
+// the bottom lane, and cannot be read at all on a bar twelve pixels wide.
+// ---------------------------------------------------------------------------
+
+$row-h: 2.4rem;
+$lane-w: 5.4rem;
+
+.trace__chart {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.trace__grid {
+  display: none;
+}
+
+.trace__lane {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.trace__laneName {
+  @include label(0.58rem);
+  font-weight: 600;
+}
+
+.trace__items {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.trace__bar {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent, var(--gold));
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+}
+
+.trace__barLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.86rem;
+  color: var(--text-strong);
+
+  .icon {
+    color: var(--accent, var(--gold));
+    flex: none;
+  }
+}
+
+.trace__detail {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: 0.35rem;
+}
+
+.trace__detailTitle {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--text-strong);
+}
+
+.trace__detailOrg {
+  font-size: 0.82rem;
+  color: var(--accent, var(--gold));
+}
+
+.trace__detailMeta {
+  @include label(0.56rem);
+}
+
+.trace__detailText {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+// At this width the list already shows everything the inspector would.
+.trace__inspector {
+  display: none;
+}
+
+.trace__note {
+  max-width: 62ch;
+  margin-top: 2rem;
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--accent, var(--gold));
+  font-size: 0.96rem;
+  color: var(--text-muted);
+}
+
+// --- The chart ------------------------------------------------------------
+
+@media (min-width: $bp-md) {
+  .trace__chart {
+    position: relative;
+    display: block;
+    height: calc(var(--rows) * #{$row-h} + 3.6rem);
+    padding-top: 1.4rem;
+  }
+
+  .trace__grid {
+    display: block;
+    position: absolute;
+    inset: 0 0 1.8rem $lane-w;
+  }
+
+  .trace__year {
+    position: absolute;
+    left: calc(var(--at) * 100%);
+    top: 0;
+    bottom: 0;
+  }
+
+  .trace__yearLine {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .trace__yearLabel {
+    position: absolute;
+    bottom: -1.5rem;
+    left: 0;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    @include label(0.56rem);
+    font-size: 0.6rem;
+
+    // The last tick sits on the right edge; centring it would hang it off.
+    .trace__year:last-child & {
+      transform: translateX(-100%);
+    }
+  }
+
+  .trace__lane {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(1.4rem + var(--offset) * #{$row-h});
+    height: calc(var(--rows) * #{$row-h});
+    display: block;
+  }
+
+  .trace__laneName {
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: $lane-w;
+    padding-right: 0.8rem;
+  }
+
+  .trace__items {
+    position: absolute;
+    inset: 0 0 0 $lane-w;
+    display: block;
+  }
+
+  .trace__item {
+    position: absolute;
+    left: calc(var(--from) * 100%);
+    width: calc((var(--to) - var(--from)) * 100%);
+    top: calc(var(--row) * #{$row-h});
+    height: calc(#{$row-h} - 0.65rem);
+    min-width: 7px;
+  }
+
+  .trace__bar {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    padding: 0 0.55rem;
+    display: flex;
+    align-items: center;
+    border: 1px solid color-mix(in srgb, var(--accent, var(--gold)) 45%, transparent);
+    border-left-width: 1px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--accent, var(--gold)) 16%, var(--bg-raised));
+    transition:
+      background-color var(--dur) $ease,
+      border-color var(--dur) $ease,
+      box-shadow var(--dur) $ease;
+  }
+
+  .trace__item.is-selected .trace__bar,
+  .trace__bar:hover {
+    background: color-mix(in srgb, var(--accent, var(--gold)) 34%, var(--bg-raised));
+    border-color: var(--accent, var(--gold));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, var(--gold)) 16%, transparent);
+  }
+
+  // Too narrow to hold a word inside, so the word sits beside it. The lane
+  // packer has already reserved the room, on whichever side has it.
+  .trace__item.is-narrow {
+    min-width: 9px;
+
+    .trace__bar {
+      padding: 0;
+      background: color-mix(in srgb, var(--accent, var(--gold)) 62%, var(--bg-raised));
+      overflow: visible;
+    }
+
+    .trace__barLabel {
+      position: absolute;
+      top: 50%;
+      translate: 0 -50%;
+      color: var(--text);
+    }
+
+    &[data-align='start'] .trace__barLabel {
+      left: calc(100% + 0.45rem);
+    }
+
+    &[data-align='end'] .trace__barLabel {
+      right: calc(100% + 0.45rem);
+      text-align: right;
+    }
+  }
+
+  .trace__item.is-narrow.is-selected .trace__barLabel,
+  .trace__item.is-narrow .trace__bar:hover .trace__barLabel {
+    color: var(--text-strong);
+  }
+
+  // A moment rather than a span: a diamond on the axis. The rotation lives on
+  // a pseudo-element, not on the button — rotating the button would rotate
+  // its label with it.
+  .trace__item.is-point {
+    width: 0;
+
+    .trace__bar {
+      width: 14px;
+      height: 100%;
+      margin-left: -7px;
+      padding: 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      overflow: visible;
+    }
+
+    .trace__bar::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      translate: -50% -50%;
+      rotate: 45deg;
+      border-radius: 1px;
+      background: var(--accent, var(--gold));
+      transition: scale var(--dur) $ease;
+    }
+
+    &.is-selected .trace__bar::before,
+    .trace__bar:hover::before {
+      scale: 1.35;
+    }
+
+    .trace__barLabel {
+      position: absolute;
+      top: 50%;
+      translate: 0 -50%;
+      color: var(--text);
+    }
+
+    &[data-align='start'] .trace__barLabel {
+      left: 1rem;
+    }
+
+    &[data-align='end'] .trace__barLabel {
+      right: 1rem;
+      text-align: right;
+    }
+  }
+
+  // The point's own hover/selected background would be a stray rectangle, so
+  // only the diamond reacts.
+  .trace__item.is-point.is-selected .trace__bar,
+  .trace__item.is-point .trace__bar:hover {
+    background: none;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  // Block, not flex: `text-overflow` needs a block formatting context.
+  .trace__barLabel {
+    display: block;
+    font-size: 0.72rem;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-strong);
+
+    .icon {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      margin-right: 3px;
+      vertical-align: -2px;
+    }
+  }
+
+  // The chart is the index; the panel is the text.
+  .trace__detail {
+    display: none;
+  }
+
+  .trace__inspector {
+    display: grid;
+    gap: 0.8rem;
+    margin-top: 1.4rem;
+    padding: 1.2rem 1.4rem;
+    min-height: 10rem;
+    align-content: start;
+    @include panel;
+    border-left: 2px solid var(--accent, var(--gold));
+  }
+
+  .trace__inspectorLabel {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    @include label(0.56rem);
+  }
+
+  .trace__inspectorDot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent, var(--gold));
+  }
+
+  .trace__inspectorBody {
+    display: grid;
+    gap: 0.35rem;
+    max-width: 68ch;
+  }
+
+  .trace__inspectorTitle {
+    font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+    font-weight: 400;
+  }
+
+  .trace__inspectorOrg {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.9rem;
+    font-size: 0.95rem;
+    color: var(--accent, var(--gold));
+  }
+
+  .trace__inspectorMeta {
+    @include label(0.56rem);
+  }
+
+  .trace__inspectorText {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+}
+
+// --- Experience ------------------------------------------------------------
+
+.trace__xpTitle {
+  @include label(0.64rem);
+  margin-top: var(--block-gap);
+  margin-bottom: 1.4rem;
+  color: var(--accent, var(--gold));
+}
+
+.trace__xp {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+
+  @media (min-width: $bp-lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.xp + .xp {
+  border-top: 1px solid var(--line);
+
+  @media (min-width: $bp-lg) {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+
+.xp {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  padding: clamp(1.3rem, 2.6vw, 2rem);
+  background: var(--bg);
+}
+
+.xp__head {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.xp__role {
+  font-size: 1.22rem;
+  font-weight: 400;
+}
+
+.xp__company {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  color: var(--accent, var(--gold));
+}
+
+.xp__dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.xp__period {
+  @include label(0.58rem);
+}
+
+.xp__summary {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.xp__bullets {
+  display: grid;
+  gap: 0.55rem;
+
+  li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 5px;
+      height: 1px;
+      background: var(--accent, var(--gold));
+    }
+  }
+}

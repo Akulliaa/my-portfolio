@@ -1,0 +1,61 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// ---------------------------------------------------------------------------
+// The shared opening of every chapter.
+// ---------------------------------------------------------------------------
+
+.chapter {
+  position: relative;
+  width: var(--shell);
+  margin-inline: auto;
+  padding-top: var(--chapter-gap);
+  scroll-margin-top: 4rem;
+}
+
+.chapter__head {
+  display: grid;
+  // `minmax(0, 1fr)`, not the implicit `auto`: an auto grid column takes its
+  // minimum from the widest unbreakable word in it, so one long heading in a
+  // wide typeface silently stretched the whole column past the page.
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-bottom: var(--block-gap);
+  max-width: 62rem;
+}
+
+.chapter__label {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  @include label(0.68rem);
+}
+
+.chapter__num {
+  color: var(--accent, var(--gold));
+  letter-spacing: 0.1em;
+}
+
+.chapter__rule {
+  width: clamp(2rem, 7vw, 5rem);
+  @include growing-rule;
+}
+
+.chapter__title {
+  font-size: clamp(2.4rem, 7.5vw, 5.2rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+
+  // The arrow in "Opaque → Legible" is the title's whole argument, so it is
+  // allowed to breathe.
+  word-spacing: 0.06em;
+  overflow-wrap: break-word;
+}
+
+.chapter__lead {
+  max-width: 48ch;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--text-muted);
+}

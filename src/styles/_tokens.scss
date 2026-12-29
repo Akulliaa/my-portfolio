@@ -1,0 +1,143 @@
+// ---------------------------------------------------------------------------
+// Design tokens
+//
+// One idea, two lights.
+//
+//   night — ink, lantern gold, a violet that comes from the two games this
+//           site is mostly about, and a cinnabar red used only for the things
+//           that matter most.
+//   paper — the same drawing on washi. Not a tinted dark theme: the piano roll
+//           inverts into ink on paper, which is what a piano roll actually is.
+//
+// Canvas drawings read the `--canvas-*` properties through `lib/palette.js`,
+// so there is exactly one place where either palette is written down.
+// ---------------------------------------------------------------------------
+
+// Layout
+$shell-max: 1280px;
+// The rail only appears once there is room for it AND a column still wide
+// enough for a three-up grid. Below this the header's menu button takes over.
+$rail-at: 1320px;
+
+// Breakpoints
+$bp-sm: 560px;
+$bp-md: 860px;
+$bp-lg: 1120px;
+$bp-xl: 1440px;
+
+// Motion
+$ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+:root {
+  --font-display: 'Zen Old Mincho', 'Iowan Old Style', 'Times New Roman', serif;
+  --font-body: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --shell: min(#{$shell-max}, 100% - 2 * var(--gutter));
+  --rail-w: 0px;
+
+  // Vertical rhythm. Chapters are deliberately far apart: the page is a
+  // sequence of rooms, not a scroll of cards.
+  --chapter-gap: clamp(5.5rem, 12vw, 11rem);
+  --block-gap: clamp(2.5rem, 5vw, 4.5rem);
+
+  --radius: 3px;
+  --radius-lg: 6px;
+
+  --dur-fast: 0.18s;
+  --dur: 0.36s;
+  --dur-slow: 0.9s;
+}
+
+// The shell stays centred, so it has to give up as much on the left as the
+// rail takes on the right. Subtracting the rail only once left the column
+// centred over it, and the timeline ran straight under the chapter list.
+@media (min-width: $rail-at) {
+  :root {
+    --rail-w: 170px;
+    --shell: min(#{$shell-max}, 100% - 2 * (var(--gutter) * 0.6 + var(--rail-w)));
+  }
+}
+
+body.dark {
+  --bg: #08070c;
+  --bg-raised: #100d18;
+  --bg-sunken: #040309;
+  --bg-glass: rgba(16, 13, 24, 0.72);
+
+  --text: #e7e0d4;
+  --text-strong: #fffdf8;
+  --text-muted: #8f87a0;
+
+  --line: rgba(231, 224, 212, 0.12);
+  --line-strong: rgba(231, 224, 212, 0.26);
+
+  --gold: #f5b544;
+  --violet: #9a78ff;
+  --cinnabar: #ff5c47;
+  --on-accent: #0b0910;
+
+  --shadow: 0 24px 60px -32px rgba(0, 0, 0, 0.9);
+  --grain: 0.05;
+
+  --canvas-mode: dark;
+  --canvas-ink: #08070c;
+  --canvas-ink-soft: #100d18;
+  --canvas-line: #241d31;
+  --canvas-line-strong: #3a3050;
+  --canvas-key: #2b2437;
+  --canvas-key-dark: #0d0a14;
+  --canvas-gold: #f5b544;
+  --canvas-violet: #9a78ff;
+  --canvas-cinnabar: #ff5c47;
+  --canvas-text: #e7e0d4;
+  --canvas-muted: #8f87a0;
+}
+
+body.light {
+  --bg: #f1eade;
+  --bg-raised: #fbf7ee;
+  --bg-sunken: #e6ddca;
+  --bg-glass: rgba(251, 247, 238, 0.82);
+
+  --text: #1b1722;
+  --text-strong: #0a0810;
+  --text-muted: #5f5769;
+
+  --line: rgba(27, 23, 34, 0.14);
+  --line-strong: rgba(27, 23, 34, 0.3);
+
+  --gold: #936011;
+  --violet: #5636c2;
+  --cinnabar: #bb3419;
+  --on-accent: #fbf7ee;
+
+  --shadow: 0 20px 48px -30px rgba(40, 30, 10, 0.55);
+  --grain: 0.035;
+
+  --canvas-mode: light;
+  --canvas-ink: #f1eade;
+  --canvas-ink-soft: #e6ddca;
+  --canvas-line: #d4c8b0;
+  --canvas-line-strong: #b9a98b;
+  --canvas-key: #fbf7ee;
+  --canvas-key-dark: #ab9a7c;
+  --canvas-gold: #a86a0c;
+  --canvas-violet: #5636c2;
+  --canvas-cinnabar: #bb3419;
+  --canvas-text: #1b1722;
+  --canvas-muted: #6f6678;
+}
+
+// The accent each section modulates to.
+[data-tone='gold'] {
+  --accent: var(--gold);
+}
+[data-tone='violet'] {
+  --accent: var(--violet);
+}
+[data-tone='cinnabar'] {
+  --accent: var(--cinnabar);
+}
